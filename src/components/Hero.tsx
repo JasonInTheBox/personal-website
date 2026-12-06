@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import { siteConfig } from "@/data/site";
 
-const coreStack = ["TypeScript", "React", "Node.js", "Python", "PostgreSQL", "AWS", "Electron"];
+const coreStack = ["TypeScript", "React", "Next.js", "Node.js", "Python", "FastAPI", "PostgreSQL"];
 
 export function Hero() {
   return (
@@ -12,12 +12,15 @@ export function Hero() {
         software, from the interface to the cloud.
       </h1>
       <p className="hero-lede">
-        Recent UC Santa Barbara Computer Science graduate. Project work in real-time
-        desktop integrations, geospatial search, and campaign systems.
+        UC Santa Barbara Computer Science graduate, now pursuing an online Master of
+        Computer Science at UIUC part-time. Recent work: semantic map search for Planet
+        Labs, a desktop app in private beta, and an email platform piloted with a local
+        business.
       </p>
       <p className="hero-status">
         <span aria-hidden="true" />
-        Open to full-time software engineering roles
+        Open to full-time software engineering roles · Santa Barbara, CA, open to
+        relocation
       </p>
       <div className="hero-cta" aria-label="Portfolio links">
         <Link className="button-primary" href="/resume">

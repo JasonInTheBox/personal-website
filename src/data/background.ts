@@ -8,11 +8,32 @@ export type CourseGroup = {
   courses: Course[];
 };
 
-export const education = {
-  institution: "University of California, Santa Barbara",
-  degree: "B.S. Computer Science",
-  status: "September 2023 – June 2026",
-};
+export const education = [
+  {
+    institution: "University of Illinois Urbana-Champaign",
+    degree: "Master of Computer Science · Online, part-time",
+    status: "Expected Spring 2028",
+  },
+  {
+    institution: "University of California, Santa Barbara",
+    degree: "B.S. Computer Science",
+    status: "September 2023 – June 2026",
+  },
+];
+
+export const experience = [
+  {
+    role: "Software Engineer",
+    organization: "Planet Labs Industry Capstone · UC Santa Barbara",
+    dates: "September 2025 – March 2026",
+    technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Supabase pgvector", "Gemini API", "FastMCP", "Railway"],
+    points: [
+      "Rebuilt Planet Labs' public story platform on a 5-person agile team, turning 35,000+ stories labeled with raw internal codes into a searchable, map-based site organized by location, date, and theme.",
+      "Designed the React frontend and built the platform's first search feature, using vector embeddings in Supabase pgvector to return semantic results in under 1 second.",
+      "Owned the AI chatbot end to end, developing an 18-tool MCP server supporting story and image retrieval, geospatial and date filtering, and contextual follow-up questions.",
+    ],
+  },
+];
 
 export const courseGroups: CourseGroup[] = [
   {
@@ -57,41 +78,48 @@ export const courseGroups: CourseGroup[] = [
 export const skillGroups = [
   {
     title: "Languages",
-    items: ["C++", "Java", "JavaScript", "TypeScript", "SQL", "Python"],
+    items: ["C++", "Python", "JavaScript", "TypeScript", "Java", "HTML", "CSS", "SQL"],
   },
   {
-    title: "Frameworks & libraries",
+    title: "Frontend",
+    items: ["React", "Next.js", "React Native", "Electron", "Tailwind CSS"],
+  },
+  {
+    title: "Backend",
+    items: ["Node.js", "Express.js", "FastAPI", "Django", "REST APIs", "WebSockets"],
+  },
+  {
+    title: "AI/ML",
     items: [
-      "React",
-      "Next.js",
-      "React Native",
-      "Electron",
-      "Node.js",
-      "Express.js",
-      "FastAPI",
-      "Tailwind CSS",
+      "RAG",
+      "MCP (FastMCP)",
+      "LangGraph",
+      "LangChain",
+      "Hugging Face",
+      "Ollama",
+      "Vector search",
+      "Gemini API",
     ],
   },
   {
-    title: "Databases & platforms",
-    items: ["PostgreSQL", "MongoDB", "Redis", "Supabase", "Firebase", "AWS", "Linux"],
-  },
-  {
-    title: "Tools & technologies",
+    title: "Data & infrastructure",
     items: [
-      "Git",
-      "GitHub Actions",
-      "Docker",
+      "PostgreSQL",
+      "pgvector",
+      "MongoDB",
+      "Redis",
+      "Supabase",
       "Prisma",
-      "BullMQ",
-      "WebSockets",
-      "REST APIs",
-      "Jest",
-      "Vitest",
-      "Playwright",
-      "Sentry",
-      "CI/CD",
+      "Docker",
+      "Vercel",
+      "Firebase",
+      "AWS",
+      "Linux",
     ],
+  },
+  {
+    title: "Developer tools",
+    items: ["Git", "GitHub Actions", "Sentry", "Jest", "Vitest", "Playwright", "Codex", "Claude Code"],
   },
 ];
 

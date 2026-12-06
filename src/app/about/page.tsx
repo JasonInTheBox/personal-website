@@ -99,8 +99,8 @@ export default function AboutPage() {
             <h1>About me</h1>
             <div className="about-introduction">
               <p>
-                I’m Junjie Liu, a recent UC Santa Barbara Computer Science graduate and a
-                software engineer who enjoys following a problem through the whole system.
+                I’m Junjie Liu, a UC Santa Barbara Computer Science graduate, now pursuing an
+                online Master of Computer Science at UIUC part-time, and a software engineer who enjoys following a problem through the whole system.
               </p>
               <p>
                 My projects span full-stack web applications, desktop integrations, mobile

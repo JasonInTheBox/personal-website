@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Junjie Liu",
-  role: "Software Engineer · Recent UCSB CS Graduate",
+  role: "Software Engineer · UCSB CS Graduate · UIUC MCS Student",
   linkedin: "https://www.linkedin.com/in/junjie-liu05/",
   github: "https://github.com/JasonInTheBox",
   email: "junjie.6liu@gmail.com",

@@ -23,12 +23,13 @@ export default function BackgroundPage() {
           <h2 id="education-title">Education</h2>
         </div>
         <div className="degree-detail">
-          <span aria-hidden="true">UCSB</span>
-          <div>
-            <h3>{education.institution}</h3>
-            <p>{education.degree}</p>
-            <p>{education.status}</p>
-          </div>
+          {education.map((school) => (
+            <div key={school.institution}>
+              <h3>{school.institution}</h3>
+              <p>{school.degree}</p>
+              <p>{school.status}</p>
+            </div>
+          ))}
         </div>
       </section>
 

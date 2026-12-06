@@ -14,7 +14,7 @@ export type Project = {
   status: string;
   phase?: "in-progress";
   stackLabel?: string;
-  /** 16:10 screenshot in /public/projects, e.g. "/projects/league-assistant.png" */
+  /** 16:10 screenshot in /public/projects, e.g. "/projects/leaguecomp.png" */
   image?: string;
   details: {
     problem: string;
@@ -25,7 +25,7 @@ export type Project = {
 
 // The first three are featured on the home page.
 const projectOrder = [
-  "league-assistant",
+  "leaguecomp",
   "planet-story-explorer",
   "direconnect",
   "mushroom-zi",
@@ -34,40 +34,33 @@ const projectOrder = [
 
 export const projects: Project[] = [
   {
-    slug: "league-assistant",
-    title: "League Assistant",
-    eyebrow: "Desktop systems",
+    slug: "leaguecomp",
+    title: "LeagueComp",
+    eyebrow: "Desktop application",
     description:
-      "A desktop companion that turns live League of Legends champion select data into useful role, rune, and matchup recommendations.",
+      "A Windows companion app for League of Legends that recommends champions and builds during champion select, now in private beta with 5–10 active users and 100+ tracked games.",
     built:
-      "Built an Electron application that connects to the local League Client, listens for champion-select events over WebSockets, parses game data, and coordinates external sources with recommendation logic.",
-    technologies: [
-      "Electron",
-      "React",
-      "TypeScript",
-      "Node.js",
-      "WebSockets",
-      "LCU API",
-    ],
-    highlights: ["Real-time event handling", "Desktop client integration", "Recommendation logic"],
+      "Built an Electron app that integrates the League client's authenticated APIs and WebSocket events, pushing live lobby updates in under 2 seconds and ranked picks about 3 seconds after each pick within a 30-second window. A recommendation engine scores meta stats, matchups, team composition, and player mastery, and the app automates summoner spell and item setup, saving about 20 seconds per game.",
+    technologies: ["Electron", "React", "TypeScript", "Node.js", "Express.js", "WebSockets"],
+    highlights: ["Private beta · 100+ tracked games", "Live lobby updates under 2 s", "~20 s saved per game"],
     github: "https://github.com/JasonInTheBox/LeagueAssistant",
     website: "https://leaguecomp.vercel.app/",
-    image: "/projects/league-assistant.png",
+    image: "/projects/leaguecomp.png",
     repositoryNote: "Private GitHub page - due to Riot developer policies, the source code cannot be publicized as the project is still in review.",
     dates: "August 2026 – Present",
-    status: "In progress",
+    status: "Private beta",
     details: {
       problem:
-        "Champion select moves quickly, while useful information about roles, runes, and matchups is spread across several sources. The project brings that context into a companion that responds to the local game client in real time.",
+        "Champion select moves quickly, while useful information about roles, runes, and matchups is spread across several sources. LeagueComp brings that context into a companion that responds to the local game client in real time.",
       architecture: [
         "Electron and React provide the desktop application shell and interface.",
-        "Node.js connects to the local League Client through LCU REST endpoints and WebSocket events.",
+        "Node.js connects to the League client's authenticated APIs and WebSocket events to follow the lobby live.",
         "Data Dragon and OP.GG MCP data enrich champion and matchup context.",
-        "A recommendation layer combines live session state with parsed game data.",
+        "A recommendation engine scores meta stats, matchups, team composition, and player mastery against the live draft.",
       ],
       engineering: [
-        "Responding to champion-select state changes without requiring manual refreshes.",
-        "Translating client events and external data into a consistent application model.",
+        "Pushing live lobby updates in under 2 seconds and ranked picks about 3 seconds after each pick, inside a 30-second window.",
+        "Automating summoner spell and item setup so players save about 20 seconds per game.",
         "Keeping the recommendation logic separate enough to evolve as new signals are added.",
       ],
     },
@@ -75,21 +68,22 @@ export const projects: Project[] = [
   {
     slug: "planet-story-explorer",
     title: "Planet Story Explorer",
-    eyebrow: "UCSB capstone · In collaboration with Planet Labs",
+    eyebrow: "Software Engineer · Planet Labs Industry Capstone",
     description:
-      "An interactive geospatial search experience that makes more than 35,000 Planet Stories easier to explore, filter, and discover.",
+      "Rebuilt Planet Labs' public story platform on a 5-person agile team, turning 35,000+ stories labeled with raw internal codes into a searchable, map-based site organized by location, date, and theme.",
     built:
-      "Designed and built full-stack map search, database-backed filtering, an AI discovery assistant, and an MCP-powered backend for working with a large real-world story dataset.",
+      "Designed the React frontend and built the platform's first search feature, using vector embeddings in Supabase pgvector to return semantic results in under 1 second. Owned the AI chatbot end to end, developing an 18-tool MCP server for story and image retrieval, geospatial and date filtering, and contextual follow-up questions.",
     technologies: [
       "React",
       "TypeScript",
       "FastAPI",
       "PostgreSQL",
-      "Supabase",
-      "Gemini",
+      "Supabase pgvector",
+      "Gemini API",
       "FastMCP",
+      "Railway",
     ],
-    highlights: ["35,000+ stories", "Geospatial search", "AI-assisted discovery"],
+    highlights: ["35,000+ stories", "Semantic search under 1 s", "18-tool MCP server"],
     github: null,
     image: "/projects/planet-story-explorer.png",
     repositoryNote: "Academic project · source code cannot be released publicly",
@@ -97,43 +91,43 @@ export const projects: Project[] = [
     status: "Completed",
     details: {
       problem:
-        "A collection of more than 35,000 Planet Stories was difficult to browse as a traditional archive. The capstone team created a map-first way to search the collection by place, filters, and natural-language exploration.",
+        "Planet Labs' 35,000+ public stories were labeled with raw internal codes, which made them hard to browse. The capstone team rebuilt the platform as a map-based site organized by location, date, and theme.",
       architecture: [
-        "A React and TypeScript client handles map exploration, filters, and the discovery experience.",
-        "FastAPI exposes the application APIs, with FastMCP supporting tool-based access.",
-        "PostgreSQL and Supabase back searchable story data and geospatial workflows.",
-        "Gemini powers the AI-assisted discovery and chatbot experience.",
+        "A React and TypeScript frontend handles map exploration, filters, and search.",
+        "FastAPI exposes the application APIs, deployed on Railway.",
+        "PostgreSQL and Supabase pgvector store story data and the vector embeddings behind semantic search.",
+        "An 18-tool FastMCP server, driven by the Gemini API, powers the AI chatbot.",
       ],
       engineering: [
-        "Turning a large real-world content collection into useful searchable data.",
-        "Coordinating map state, filters, and backend results in one exploration flow.",
-        "Grounding AI-assisted discovery in the application’s own dataset and APIs.",
+        "Returning semantic search results in under 1 second with vector embeddings.",
+        "Giving the chatbot tools for story and image retrieval, geospatial and date filtering, and contextual follow-up questions.",
+        "Working as one of five engineers on an agile team with Planet Labs.",
       ],
     },
   },
   {
     slug: "direconnect",
     title: "DireConnect",
-    eyebrow: "Full-stack web application · Practice project",
+    eyebrow: "Email marketing platform",
     description:
-      "An actively developed full-stack practice project for small businesses to manage customer data and run targeted email outreach. Its UI is currently undergoing an overhaul.",
+      "A full-stack email marketing platform for small businesses, piloted with a local business: about 200 campaign emails to existing customers, with about 16% returning to redeem the offered discount.",
     built:
-      "The current build supports business and customer management, email campaign creation and scheduling, audience previews, unsubscribe handling, and delivery logs. BullMQ and Redis queue campaign jobs for a separate worker, while authentication and business-level checks protect customer data. Live email delivery is explicitly configured; development uses a safe simulation. SMS sending and the planned loyalty and referral features are not part of the current build, and the practice project has not officially launched.",
+      "Designed REST APIs and a PostgreSQL schema with Prisma and Zod validation, and moved campaign sending to background BullMQ and Redis workers so large sends never block the API. Dockerized services run on Railway and Render with the frontend on Vercel, and a GitHub Actions CI/CD pipeline runs 312 Vitest unit tests and 174 Playwright end-to-end tests on every push.",
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
-      "Express",
+      "Express.js",
       "PostgreSQL",
       "Prisma",
-      "Supabase Auth",
-      "BullMQ",
       "Redis",
-      "Resend",
-      "Zod",
-      "Sentry",
+      "BullMQ",
+      "Docker",
+      "Vercel",
+      "Railway",
+      "Render",
     ],
-    highlights: ["Email campaigns & delivery logs", "Queued campaign processing", "Business-owned customer data"],
+    highlights: ["Local pilot · ~16% redeemed", "Background send workers", "312 unit + 174 E2E tests in CI"],
     github: "https://github.com/JasonInTheBox/DireConnect",
     website: "https://direconnect.app/",
     image: "/projects/direconnect.png",
@@ -141,18 +135,18 @@ export const projects: Project[] = [
     status: "In progress",
     details: {
       problem:
-        "Small businesses often compete for attention without the advertising budgets or customer-engagement systems available to larger companies. DireConnect explores a direct, business-controlled way to manage customer relationships and run repeat email outreach.",
+        "Small businesses often compete for attention without the advertising budgets or customer-engagement systems available to larger companies. DireConnect gives them a direct, business-controlled way to manage customers and run repeat email campaigns.",
       architecture: [
-        "A Next.js, React, and TypeScript web app provides the business-owner interface for customer and campaign workflows.",
-        "An Express REST API handles business, customer, and campaign operations separately from the frontend.",
-        "Prisma and PostgreSQL store business, customer, campaign, and delivery data; Supabase Auth handles sign-in, with Zod validating requests.",
-        "BullMQ and Redis queue campaign jobs for a separate worker, which uses Resend when live email delivery is enabled.",
-        "Deployment separates the web app on Vercel, API on Render, and worker on Railway, with Supabase for managed data and Sentry for error monitoring.",
+        "A Next.js, React, and TypeScript web app on Vercel provides the business-owner interface.",
+        "An Express REST API handles business, customer, and campaign operations, with Zod validating requests.",
+        "Prisma and PostgreSQL store business, customer, campaign, and delivery data.",
+        "BullMQ and Redis queue campaign sends for background workers, so large sends never block the API.",
+        "Dockerized services run on Railway and Render, with GitHub Actions running CI/CD on every push.",
       ],
       engineering: [
-        "Connecting audience previews, scheduled campaigns, background processing, unsubscribe handling, and delivery logs into one workflow.",
+        "Piloting with a local business: about 200 campaign emails, with about 16% of customers redeeming the offer.",
         "Keeping customer and campaign records scoped to the owning business across the interface and API.",
-        "Separating web, API, and worker processes while keeping live email delivery gated and development safely simulated.",
+        "Running 312 Vitest unit tests and 174 Playwright end-to-end tests on every push.",
       ],
     },
   },
@@ -190,18 +184,22 @@ export const projects: Project[] = [
   {
     slug: "mushroom-zi",
     title: "Mushroom Zi",
-    eyebrow: "Bilingual learning · Chinese literature",
+    eyebrow: "Bilingual AI learning platform",
     description:
-      "An in-progress learning app for studying the Analects in English and Traditional Chinese, with Simplified Chinese planned after the MVP.",
+      "A bilingual English/Chinese reader for all 20 books of the Analects, combining cited translations, 34 scholarly commentaries, and 59 footnotes, with AI-generated commentary clearly labeled.",
     built:
-      "The MVP is planned for English and Traditional Chinese, with Simplified Chinese to follow. A planned AI chatbot will answer questions about the Analects and offer modern scenarios for reflection. Charles Muller’s translation is the current reference; the AI framework and model choices are still open.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI"],
-    highlights: [
-      "English + Traditional Chinese · MVP",
-      "Simplified Chinese · planned next",
-      "AI Q&A · planned",
-      "Modern scenarios · planned",
+      "Built a Python validation and indexing pipeline over 1,072 source records and shipped fully on-device browser search (about a 104 KB index), so user queries stay private. Search reaches Hit@5 0.90 and MRR 0.83 on a hand-reviewed bilingual query set.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Python",
+      "FastAPI",
+      "GitHub Actions",
     ],
+    highlights: ["All 20 books, bilingual", "34 commentaries · 59 footnotes", "On-device search · Hit@5 0.90"],
     github: "https://github.com/JasonInTheBox/MushroomZi",
     image: "/projects/mushroom-zi.png",
     references: [
@@ -210,23 +208,21 @@ export const projects: Project[] = [
         url: "http://www.acmuller.net/con-dao/analects.html",
       },
     ],
-    dates: "October 2026",
+    dates: "October 2026 – Present",
     status: "In progress",
-    phase: "in-progress" as const,
-    stackLabel: "Planned stack",
     details: {
       problem:
-        "The Analects can feel distant when readers lack a bridge between its concise teachings and everyday decisions. Mushroom Zi aims to pair English and Traditional Chinese study with guided questions and practical scenarios that help learners consider how the ideas apply today.",
+        "The Analects can feel distant when readers lack a bridge between its concise teachings and everyday decisions. Mushroom Zi pairs English and Chinese study with cited translations and commentary so learners can see how the ideas apply today.",
       architecture: [
-        "Next.js, React, TypeScript, and Tailwind CSS are the planned frontend stack for English and Traditional Chinese study, with Simplified Chinese planned after the MVP.",
-        "FastAPI is planned for backend learning workflows and requests to the AI assistant.",
-        "Charles Muller’s translation is the current reference text for exploring the Analects.",
-        "The AI model, framework, and supporting data approach are still to be decided.",
+        "A Next.js, React, TypeScript, and Tailwind CSS reader presents all 20 books in English and Chinese.",
+        "A Python pipeline validates and indexes 1,072 source records.",
+        "Search runs fully on-device in the browser from a roughly 104 KB index, so queries never leave the reader.",
+        "FastAPI and GitHub Actions support backend workflows and automated checks.",
       ],
       engineering: [
-        "Preserving passage context and meaning across English and Chinese.",
-        "Designing chatbot answers around the chosen text and communicating interpretive nuance.",
-        "Creating modern scenarios that make the teachings easier to reflect on and discuss.",
+        "Combining cited translations, 34 scholarly commentaries, and 59 footnotes, with AI-generated commentary clearly labeled.",
+        "Reaching Hit@5 0.90 and MRR 0.83 on a hand-reviewed bilingual query set.",
+        "Keeping user queries private by shipping search entirely in the browser.",
       ],
     },
   },

@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://junjieliu.dev"),
   title: "Junjie Liu | New Grad Software Engineer",
   description:
-    "Junjie Liu is a recent UC Santa Barbara Computer Science graduate building full-stack, AI-powered, desktop, web, and mobile applications.",
+    "Junjie Liu is a UC Santa Barbara Computer Science graduate and part-time UIUC MCS student building full-stack, AI-powered, desktop, web, and mobile applications.",
   applicationName: "Junjie Liu Portfolio",
   authors: [{ name: "Junjie Liu" }],
   keywords: ["Junjie Liu", "software engineer", "UC Santa Barbara", "portfolio"],
   openGraph: {
     title: "Junjie Liu | New Grad Software Engineer",
     description:
-      "Recent UC Santa Barbara Computer Science graduate building practical software across web, desktop, mobile, and AI.",
+      "UC Santa Barbara Computer Science graduate building practical software across web, desktop, mobile, and AI.",
     type: "website",
     locale: "en_US",
     siteName: "Junjie Liu Portfolio",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Junjie Liu | New Grad Software Engineer",
     description:
-      "Recent UC Santa Barbara Computer Science graduate building practical software across web, desktop, mobile, and AI.",
+      "UC Santa Barbara Computer Science graduate building practical software across web, desktop, mobile, and AI.",
   },
 };
 
