@@ -23,8 +23,8 @@ export const education = [
 
 export const experience = [
   {
-    role: "Software Engineer",
-    organization: "Planet Labs Industry Capstone · UC Santa Barbara",
+    role: "Software Engineer - Industry Capstone",
+    organization: "Planet Labs · UC Santa Barbara",
     dates: "September 2025 – March 2026",
     technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Supabase pgvector", "Gemini API", "FastMCP", "Railway"],
     points: [

@@ -37,7 +37,12 @@ export function FeaturedProjects() {
                   <Link href={`/projects/${project.slug}`}>{project.title}</Link>
                 </h3>
                 <p>{project.description}</p>
-                <p className="featured-tech">{project.technologies.slice(0, 4).join(" · ")}</p>
+                <ul className="featured-highlights" aria-label={`${project.title} highlights`}>
+                  {project.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+                <p className="featured-tech">{project.technologies.slice(0, 5).join(" · ")}</p>
                 <Link className="project-link" href={`/projects/${project.slug}`}>
                   Read case study <ArrowUpRightIcon />
                   <span className="visually-hidden">: {project.title}</span>
