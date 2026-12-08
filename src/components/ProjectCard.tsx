@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRightIcon } from "@/components/Icons";
+import { ArrowRightIcon } from "@/components/Icons";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import type { Project } from "@/data/projects";
 
@@ -19,13 +19,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <span className="project-row-copy">
           <strong>{project.title}</strong>
           <span>{project.description}</span>
-          <span className="project-row-tech">{project.technologies.slice(0, 4).join(" · ")}</span>
+          <span className="project-row-tech">{project.technologies.slice(0, 5).join(" · ")}</span>
         </span>
         <span className="project-row-meta">
           <span>{project.dates}</span>
           <span className="status-badge">{project.status}</span>
         </span>
-        <ArrowUpRightIcon className="project-row-arrow" />
+        <ArrowRightIcon className="project-row-arrow" />
       </Link>
     </li>
   );

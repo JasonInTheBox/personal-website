@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRightIcon } from "@/components/Icons";
+import { ArrowRightIcon } from "@/components/Icons";
 import { education, experience } from "@/data/background";
 
 export function ExperienceBand() {
@@ -11,7 +11,7 @@ export function ExperienceBand() {
           <h2 id="experience-band-title">Engineering background</h2>
         </div>
         <Link className="text-link" href="/resume">
-          Full résumé <ArrowUpRightIcon />
+          Full résumé <ArrowRightIcon />
         </Link>
       </div>
 
@@ -43,11 +43,16 @@ export function ExperienceBand() {
                   ))}
                 </ul>
               </div>
-              <ul className="tool-pills" aria-label="Technologies used">
-                {job.technologies.map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
+              <div className="experience-card-footer">
+                <ul className="tool-pills" aria-label="Technologies used">
+                  {job.technologies.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+                <Link className="project-link experience-case-link" href="/projects/planet-story-explorer">
+                  Architecture &amp; case study <ArrowRightIcon />
+                </Link>
+              </div>
             </article>
           ))}
         </div>

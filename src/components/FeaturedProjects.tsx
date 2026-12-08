@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRightIcon } from "@/components/Icons";
+import { ArrowRightIcon } from "@/components/Icons";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { projects } from "@/data/projects";
 
@@ -9,7 +9,13 @@ export function FeaturedProjects() {
   return (
     <section className="featured page-shell" aria-labelledby="featured-title">
       <div className="featured-heading">
-        <h2 id="featured-title">Selected projects</h2>
+        <div>
+          <p className="section-label">Selected builds</p>
+          <h2 id="featured-title">Independent projects</h2>
+        </div>
+        <Link className="text-link" href="/projects">
+          All {projects.length} projects <ArrowRightIcon />
+        </Link>
       </div>
 
       <ol className="featured-list">
@@ -42,9 +48,9 @@ export function FeaturedProjects() {
                     <li key={highlight}>{highlight}</li>
                   ))}
                 </ul>
-                <p className="featured-tech">{project.technologies.slice(0, 5).join(" · ")}</p>
+                <p className="featured-tech">{project.technologies.slice(0, 6).join(" · ")}</p>
                 <Link className="project-link" href={`/projects/${project.slug}`}>
-                  Read case study <ArrowUpRightIcon />
+                  Architecture &amp; case study <ArrowRightIcon />
                   <span className="visually-hidden">: {project.title}</span>
                 </Link>
               </div>
@@ -52,10 +58,6 @@ export function FeaturedProjects() {
           </li>
         ))}
       </ol>
-
-      <Link className="text-link featured-all" href="/projects">
-        All {projects.length} projects <ArrowUpRightIcon />
-      </Link>
     </section>
   );
 }

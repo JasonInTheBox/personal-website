@@ -1,29 +1,30 @@
 import Link from "next/link";
-import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { ArrowRightIcon, ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "@/components/Icons";
 import { siteConfig } from "@/data/site";
 
 const coreStack = ["TypeScript", "React", "Next.js", "Node.js", "Python", "FastAPI", "PostgreSQL", "Docker"];
 
 const snapshotItems = [
   {
-    label: "Recent Experience",
-    value: "Software Engineer · Planet Labs Capstone",
-    detail: "Semantic search (<1 s) & 18-tool MCP chatbot across 35,000+ stories",
+    label: "Target Roles",
+    value: "Full-Stack SWE · Applied AI Engineer",
+    detail: "End-to-end product engineering across UI, APIs, data models, and LLM/RAG systems",
+  },
+  {
+    label: "Selected Proof",
+    value: "<1 s pgvector search · 18-tool MCP · 486 CI tests",
+    detail: "Shipped across an industry capstone, a local business pilot, and an active desktop beta",
   },
   {
     label: "Education",
     value: "UIUC MCS ('28) · UCSB B.S. CS ('26)",
-    detail: "Online part-time Master's while seeking full-time SWE roles",
+    detail: "Part-time online Master's alongside full-time software engineering work",
   },
   {
-    label: "Role Focus",
-    value: "Full-Stack · Frontend · Backend · Applied AI",
-    detail: "Product-minded engineering & eager to grow in project management",
-  },
-  {
-    label: "Active Builds",
-    value: "LeagueComp · DireConnect · Mushroom Zi",
-    detail: "Private beta desktop app, local business pilot, bilingual AI reader",
+    label: "Location & Status",
+    value: "Santa Barbara, CA · Open to relocation",
+    detail: "Available for full-time roles · Bilingual (English & Mandarin)",
   },
 ];
 
@@ -33,37 +34,37 @@ export function Hero() {
       <div className="hero-grid">
         <div className="hero-main">
           <h1 id="hero-title">
-            <span className="hero-name">Junjie Liu</span> builds full&#8209;stack, desktop,
-            and AI&#8209;enabled software.
+            <span className="hero-name">Junjie Liu</span> builds full&#8209;stack
+            and applied&#160;AI software.
           </h1>
           <p className="hero-lede">
             UC Santa Barbara Computer Science graduate and part-time UIUC MCS student.
-            I enjoy taking products from interface to API, data model, and deployment—across
-            full-stack web, desktop, mobile, and applied AI systems.
+            I build reliable web, desktop, and AI-enabled products end to end—from
+            React interfaces and typed APIs to vector search, MCP tool servers, and background queues.
           </p>
           <p className="hero-status">
             <span aria-hidden="true" />
-            Open to full-time SWE roles · Santa Barbara, CA, open to relocation
+            Open to full-time Full-Stack &amp; Applied AI SWE roles
           </p>
           <div className="hero-cta" aria-label="Portfolio links">
             <Link className="button-primary" href="/resume">
-              View résumé <ArrowUpRightIcon />
+              View résumé <ArrowRightIcon />
             </Link>
-            <a className="text-link" href={`mailto:${siteConfig.email}`}>
-              <MailIcon /> Email
-            </a>
+            <CopyEmailButton className="text-link copy-email-link" label="Copy email" />
             <a className="text-link" href={siteConfig.github} target="_blank" rel="noreferrer">
-              <GitHubIcon /> GitHub
+              <GitHubIcon /> GitHub <ArrowUpRightIcon />
             </a>
             <a className="text-link" href={siteConfig.linkedin} target="_blank" rel="noreferrer">
-              <LinkedInIcon /> LinkedIn
+              <LinkedInIcon /> LinkedIn <ArrowUpRightIcon />
             </a>
           </div>
           <div className="hero-stack">
-            <span className="hero-stack-label">Core stack</span>
-            <p className="hero-stack-items">{coreStack.join(" · ")}</p>
+            <div className="hero-stack-row">
+              <span className="hero-stack-label">Core stack</span>
+              <p className="hero-stack-items">{coreStack.join(" · ")}</p>
+            </div>
             <a className="hero-stack-more" href="#toolkit">
-              &amp; more <span aria-hidden="true">↓</span>
+              Full toolkit <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
@@ -71,7 +72,7 @@ export function Hero() {
         <aside className="hero-snapshot" aria-label="Engineering at a glance">
           <div className="hero-snapshot-header">
             <span className="hero-snapshot-kicker">At a glance</span>
-            <span className="status-badge">New Grad · 2026</span>
+            <span className="status-badge">SWE · 2026</span>
           </div>
           <dl className="hero-snapshot-list">
             {snapshotItems.map((item) => (
@@ -86,7 +87,7 @@ export function Hero() {
           </dl>
           <div className="hero-snapshot-footer">
             <Link className="text-link" href="/background">
-              Coursework &amp; background <ArrowUpRightIcon />
+              Coursework &amp; background <ArrowRightIcon />
             </Link>
           </div>
         </aside>

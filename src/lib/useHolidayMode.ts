@@ -17,11 +17,11 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot() {
-  return window.localStorage.getItem(STORAGE_KEY) === "on";
+  return window.localStorage.getItem(STORAGE_KEY) !== "off";
 }
 
 function getServerSnapshot() {
-  return false;
+  return true;
 }
 
 function applyHolidayAttribute(enabled: boolean, holidayId: string) {

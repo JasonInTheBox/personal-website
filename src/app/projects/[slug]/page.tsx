@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRightIcon, GitHubIcon } from "@/components/Icons";
+import { ArrowRightIcon, ArrowUpRightIcon, GitHubIcon } from "@/components/Icons";
+import { ProjectArchitectureDiagram } from "@/components/ProjectArchitectureDiagram";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { getProject, projects } from "@/data/projects";
 
@@ -48,6 +49,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <p className="case-eyebrow">{project.eyebrow}</p>
         <h1>{project.title}</h1>
         <p className="case-summary">{project.description}</p>
+
+        <dl className="case-metrics" aria-label="Key project metrics">
+          {project.metrics.map((metric) => (
+            <div key={metric.label}>
+              <dt>{metric.label}</dt>
+              <dd>{metric.value}</dd>
+            </div>
+          ))}
+        </dl>
+
         <dl className="case-facts">
           <div>
             <dt>Timeline</dt>
@@ -89,65 +100,88 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </header>
 
       <div className="page-shell case-content">
-        <section aria-labelledby="problem-title">
-          <h2 id="problem-title">The problem</h2>
-          <p className="case-large-copy">{project.details.problem}</p>
-        </section>
-
-        <section className="case-built" aria-labelledby="built-title">
-          <h2 id="built-title">{project.phase === "in-progress" ? "What I’m building" : "What I built"}</h2>
-          <p>{project.built}</p>
-          {project.references?.map((reference) => (
-            <p className="case-reference" key={reference.url}>
-              Text reference: {" "}
-              <a href={reference.url} target="_blank" rel="noreferrer">
-                {reference.label}
-              </a>
-            </p>
-          ))}
-          <ul>
-            {project.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="architecture" aria-labelledby="architecture-title">
-          <div>
-            <h2 id="architecture-title">{project.phase === "in-progress" ? "Planned system outline" : "System outline"}</h2>
+        <section className="case-two-col" aria-labelledby="problem-title">
+          <div className="case-section-heading">
+            <p className="section-label">Context</p>
+            <h2 id="problem-title">The problem</h2>
           </div>
-          <ol>
-            {project.details.architecture.map((item, index) => (
-              <li key={item}>
-                <span>0{index + 1}</span>
-                <p>{item}</p>
-              </li>
+          <div className="case-section-body">
+            <p className="case-lead-copy">{project.details.problem}</p>
+          </div>
+        </section>
+
+        <section className="case-two-col case-built" aria-labelledby="built-title">
+          <div className="case-section-heading">
+            <p className="section-label">Execution</p>
+            <h2 id="built-title">{project.phase === "in-progress" ? "What I’m building" : "What I built"}</h2>
+          </div>
+          <div className="case-section-body">
+            <p className="case-lead-copy">{project.built}</p>
+            {project.ownership ? (
+              <p className="case-ownership">
+                <strong>My ownership:</strong> {project.ownership}
+              </p>
+            ) : null}
+            {project.references?.map((reference) => (
+              <p className="case-reference" key={reference.url}>
+                Text reference:{" "}
+                <a href={reference.url} target="_blank" rel="noreferrer">
+                  {reference.label}
+                </a>
+              </p>
             ))}
-          </ol>
+          </div>
+        </section>
+
+        <section className="case-architecture-section" aria-labelledby="architecture-title">
+          <div className="case-architecture-header">
+            <p className="section-label">System architecture</p>
+            <h2 id="architecture-title">How the technologies connect</h2>
+          </div>
+
+          <ProjectArchitectureDiagram slug={project.slug} />
+
+          <div className="architecture">
+            <div>
+              <h3 className="architecture-subhead">Component breakdown</h3>
+            </div>
+            <ol>
+              {project.details.architecture.map((item, index) => (
+                <li key={item}>
+                  <span>0{index + 1}</span>
+                  <p>{item}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         <section className="decisions" aria-labelledby="decisions-title">
-          <h2 id="decisions-title">{project.phase === "in-progress" ? "Design priorities" : "Engineering focus"}</h2>
-          <div>
-            {project.details.engineering.map((item) => (
-              <p key={item}>{item}</p>
+          <p className="section-label">Tradeoffs</p>
+          <h2 id="decisions-title">Key engineering decisions</h2>
+          <div className="decision-grid">
+            {project.details.decisions.map((item) => (
+              <article className="decision-card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+              </article>
             ))}
           </div>
         </section>
 
         {project.github || project.website || project.repositoryNote ? (
           <section className="case-links" aria-label="Project links">
+            {project.website ? (
+              <a className="button-primary" href={project.website} target="_blank" rel="noreferrer">
+                Visit live site <ArrowUpRightIcon />
+              </a>
+            ) : null}
             {project.github && !project.repositoryNote ? (
               <a href={project.github} target="_blank" rel="noreferrer">
                 <GitHubIcon /> View repository <ArrowUpRightIcon />
               </a>
             ) : project.repositoryNote ? (
               <span className="repository-note">{project.repositoryNote}</span>
-            ) : null}
-            {project.website ? (
-              <a href={project.website} target="_blank" rel="noreferrer">
-                Visit website <ArrowUpRightIcon />
-              </a>
             ) : null}
           </section>
         ) : null}
@@ -168,7 +202,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 >
                   <span>{otherProject.eyebrow}</span>
                   <strong>{otherProject.title}</strong>
-                  <ArrowUpRightIcon />
+                  <ArrowRightIcon />
                 </Link>
               );
             })}

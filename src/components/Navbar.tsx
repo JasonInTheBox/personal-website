@@ -3,18 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { HolidayToggle } from "@/components/HolidayToggle";
 import { CloseIcon, MenuIcon } from "@/components/Icons";
 import { navigation } from "@/data/site";
-import { useHolidayMode } from "@/lib/useHolidayMode";
 
 export function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const { enabled: holidayOn, toggle: toggleHoliday, holiday } = useHolidayMode();
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     if (href === "/projects") return pathname.startsWith("/projects");
+    if (href === "/resume") return pathname === "/resume" || pathname === "/background";
     return pathname === href;
   };
 
@@ -24,6 +24,10 @@ export function Navbar() {
         <Link className="wordmark" href="/" aria-label="Junjie Liu, home">
           Junjie Liu<span aria-hidden="true">.</span>
         </Link>
+
+        <div className="nav-center">
+          <HolidayToggle />
+        </div>
 
         <div className="desktop-nav">
           {navigation.map((item) => (
@@ -35,16 +39,6 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-          <button
-            type="button"
-            className={`holiday-toggle ${holidayOn ? "is-active" : ""}`}
-            aria-pressed={holidayOn}
-            onClick={toggleHoliday}
-            title={`Toggle ${holiday.label} theme`}
-          >
-            <span aria-hidden="true">{holiday.icon}</span>
-            <span>{holiday.label}</span>
-          </button>
         </div>
 
         <button
@@ -66,15 +60,6 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-          <button
-            type="button"
-            className={`holiday-toggle mobile-holiday-toggle ${holidayOn ? "is-active" : ""}`}
-            aria-pressed={holidayOn}
-            onClick={toggleHoliday}
-          >
-            <span aria-hidden="true">{holiday.icon}</span>
-            <span>{holiday.label} theme: {holidayOn ? "On" : "Off"}</span>
-          </button>
         </div>
       </div>
     </header>

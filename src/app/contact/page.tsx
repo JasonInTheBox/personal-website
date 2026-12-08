@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRightIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { ArrowRightIcon, ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact | Junjie Liu",
   description:
-    "Contact Junjie Liu about full-time software engineering opportunities, projects, or technical work.",
+    "Contact Junjie Liu about full-time Full-Stack or Applied AI software engineering roles, projects, or technical work.",
 };
 
 export default function ContactPage() {
@@ -15,14 +16,18 @@ export default function ContactPage() {
       <header className="page-shell contact-page-hero">
         <h1>Get in touch</h1>
         <p>
-          I’m currently seeking full-time software engineering opportunities and would
-          be glad to hear about a role, a project, or the work your team is doing.
+          I’m seeking full-time Full-Stack and Applied AI software engineering roles.
+          Based in Santa Barbara, CA and open to relocation—happy to chat about a role,
+          walk through a system architecture, or discuss what your team is building.
         </p>
       </header>
 
       <section className="page-shell contact-channels" aria-labelledby="contact-options-title">
         <div className="contact-page-heading">
           <h2 id="contact-options-title">Ways to reach me</h2>
+          <div className="contact-quick-copy">
+            <CopyEmailButton className="contact-button" label="Copy email address" />
+          </div>
         </div>
 
         <div className="contact-channel-list">
@@ -31,6 +36,15 @@ export default function ContactPage() {
             <span>
               <small>Email</small>
               <strong>{siteConfig.email}</strong>
+            </span>
+            <ArrowUpRightIcon />
+          </a>
+
+          <a href={siteConfig.github} target="_blank" rel="noreferrer">
+            <span className="contact-channel-icon"><GitHubIcon /></span>
+            <span>
+              <small>GitHub</small>
+              <strong>github.com/JasonInTheBox</strong>
             </span>
             <ArrowUpRightIcon />
           </a>
@@ -51,10 +65,10 @@ export default function ContactPage() {
           <h2>More about my work</h2>
           <div>
             <Link className="text-link" href="/projects">
-              Browse my projects <ArrowUpRightIcon />
+              Browse my projects <ArrowRightIcon />
             </Link>
             <Link className="text-link" href="/resume">
-              Read my résumé <ArrowUpRightIcon />
+              Read my résumé <ArrowRightIcon />
             </Link>
           </div>
         </div>

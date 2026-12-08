@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowRightIcon, ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "@/components/Icons";
 import { ResumeActions } from "@/components/ResumeActions";
-import { ResumePdfPreview } from "@/components/ResumePdfPreview";
 import { education, experience, skillGroups } from "@/data/background";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
@@ -10,7 +9,7 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "Web Résumé | Junjie Liu",
   description:
-    "Junjie Liu’s browser-friendly software engineering résumé, including education, technical skills, and selected projects.",
+    "Junjie Liu’s software engineering résumé: Full-Stack & Applied AI experience, UCSB CS & UIUC MCS education, technical toolkit, and selected projects.",
 };
 
 export default function ResumePage() {
@@ -18,30 +17,24 @@ export default function ResumePage() {
     <main id="main-content" className="resume-page">
       <header className="page-shell resume-hero">
         <div className="resume-identity">
-          <figure className="resume-portrait">
-            <Image
-              src="/resume/junjie-graduation.jpg"
-              alt="Portrait of Junjie Liu in UC Santa Barbara graduation regalia"
-              width={416}
-              height={624}
-              sizes="(max-width: 720px) 120px, 150px"
-              priority
-            />
-          </figure>
           <div>
+            <p className="section-label">Résumé</p>
             <h1>{siteConfig.name}</h1>
             <p className="resume-role">{siteConfig.role}</p>
           </div>
         </div>
         <div className="resume-contact">
           <ResumeActions />
+          <a href={siteConfig.github} target="_blank" rel="noreferrer">
+            <span className="resume-btn-label"><GitHubIcon /> GitHub</span>
+            <ArrowUpRightIcon />
+          </a>
           <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn ↗
+            <span className="resume-btn-label"><LinkedInIcon /> LinkedIn</span>
+            <ArrowUpRightIcon />
           </a>
         </div>
       </header>
-
-      <ResumePdfPreview />
 
       <div className="page-shell resume-content">
         <section className="resume-section resume-summary" aria-labelledby="resume-summary-title">
@@ -49,10 +42,11 @@ export default function ResumePage() {
           <div>
             <h2 className="visually-hidden" id="resume-summary-title">Profile</h2>
             <p>
-              UC Santa Barbara Computer Science graduate, now pursuing an online Master of
-              Computer Science at UIUC part-time. Builds full-stack, desktop, and
-              AI-integrated applications. Based in Santa Barbara, CA, and open to
-              relocation.
+              UC Santa Barbara Computer Science graduate and part-time online UIUC MCS
+              student focused on Full-Stack and Applied AI software engineering. Experienced
+              shipping React/Next.js frontends, typed Node.js and FastAPI backends,
+              PostgreSQL/pgvector semantic search, MCP tool servers, and Redis/BullMQ
+              background workers. Based in Santa Barbara, CA, and open to relocation.
             </p>
           </div>
         </section>
@@ -70,6 +64,11 @@ export default function ResumePage() {
                 <span>{school.status}</span>
               </div>
             ))}
+            <div className="resume-coursework-link">
+              <Link className="text-link" href="/background">
+                View full UCSB coursework <ArrowRightIcon />
+              </Link>
+            </div>
           </div>
         </section>
 

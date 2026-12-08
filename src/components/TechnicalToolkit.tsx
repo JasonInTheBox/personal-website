@@ -2,17 +2,26 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRightIcon } from "@/components/Icons";
+import { ArrowRightIcon } from "@/components/Icons";
 import { skillGroups } from "@/data/background";
 import { projects } from "@/data/projects";
 
+const toolAliases: Record<string, string[]> = {
+  "mcp (fastmcp)": ["fastmcp"],
+  "pgvector": ["supabase pgvector"],
+  "supabase": ["supabase pgvector"],
+  "vector search": ["supabase pgvector"],
+  "rag": ["supabase pgvector", "gemini api", "fastmcp"],
+  "gemini api": ["gemini api", "gemini"],
+  "rest apis": ["express.js", "fastapi", "flask"],
+};
+
 function findMatchingProjects(tool: string) {
   const normalized = tool.toLowerCase();
+  const targets = new Set([normalized, ...(toolAliases[normalized] ?? [])]);
+
   return projects.filter((project) =>
-    project.technologies.some((tech) => {
-      const t = tech.toLowerCase();
-      return t === normalized || t.includes(normalized) || normalized.includes(t);
-    })
+    project.technologies.some((tech) => targets.has(tech.toLowerCase()))
   );
 }
 
@@ -26,9 +35,12 @@ export function TechnicalToolkit() {
         <div>
           <p className="section-label">Toolkit</p>
           <h2 id="toolkit-title">Languages, frameworks &amp; infrastructure</h2>
+          <p className="toolkit-hint">
+            Select any technology to see where I’ve used it. Pills marked with a dot link directly to project case studies.
+          </p>
         </div>
         <Link className="text-link" href="/background">
-          Coursework &amp; full background <ArrowUpRightIcon />
+          Coursework &amp; full background <ArrowRightIcon />
         </Link>
       </div>
 
@@ -47,7 +59,7 @@ export function TechnicalToolkit() {
                   <li key={item}>
                     <button
                       type="button"
-                      className={`toolkit-pill ${isSelected ? "is-selected" : ""}`}
+                      className={`toolkit-pill ${isSelected ? "is-selected" : ""} ${hasProjects ? "has-projects" : ""}`}
                       aria-pressed={isSelected}
                       onClick={() => setSelectedTool(isSelected ? null : item)}
                       title={
@@ -56,6 +68,7 @@ export function TechnicalToolkit() {
                           : `${item} in toolkit`
                       }
                     >
+                      {hasProjects ? <span className="toolkit-pill-dot" aria-hidden="true" /> : null}
                       {item}
                     </button>
                   </li>
@@ -81,7 +94,7 @@ export function TechnicalToolkit() {
                 ))}
               </span>
             ) : (
-              <span>Part of my core engineering &amp; coursework toolkit.</span>
+              <span>Part of my core engineering &amp; CS coursework toolkit.</span>
             )}
           </div>
           <button

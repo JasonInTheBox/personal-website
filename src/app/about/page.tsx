@@ -1,44 +1,44 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRightIcon } from "@/components/Icons";
+import { ArrowRightIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "About | Junjie Liu",
   description:
-    "Learn about Junjie Liu’s approach to software, interests in philosophy and psychology, collegiate esports experience, and the work that shaped him.",
+    "Learn about Junjie Liu’s approach to full-stack and applied AI software, interests in philosophy and psychology, collegiate esports experience, and the work that shaped him.",
 };
 
 const qualities = [
   {
     title: "Across the stack",
     detail:
-      "I’m most engaged when a problem crosses the interface, API, data model, and system beneath it.",
+      "I’m most engaged when a problem crosses the interface, API, data model, and infrastructure beneath it.",
   },
   {
     title: "Close to the problem",
     detail:
-      "I like turning complex workflows and real-world data into software that feels clear and useful.",
+      "I like turning messy workflows and real-world data into software that feels clear, fast, and dependable.",
   },
   {
-    title: "Practical with AI",
+    title: "Grounded applied AI",
     detail:
-      "I’m interested in AI features that are grounded in product data and designed around a real user need.",
+      "I build AI features around real product data—using typed tools, vector retrieval, and measurable evaluations instead of ungrounded prompts.",
   },
 ];
 
 const currentFocusDetails = [
   {
-    title: "Building ML foundations",
-    text: "I’m strengthening my Python skills while learning the ideas behind machine-learning systems and how they can solve practical problems.",
+    title: "From applied AI systems to ML modeling",
+    text: "Building on my production work with pgvector retrieval, FastMCP tool servers, and Python indexing pipelines, I’m deepening my foundations in model training and evaluation through UIUC’s MCS program.",
   },
   {
-    title: "Exploring the tools",
-    text: "I’m exploring PyTorch and TensorFlow to understand the frameworks and workflows used to experiment with machine-learning models.",
+    title: "Hands-on with PyTorch",
+    text: "Working directly with PyTorch and modern evaluation harnesses to better understand representation learning, ranking models, and latency/quality tradeoffs.",
   },
   {
-    title: "Bringing ML into existing apps",
-    text: "I’m looking for ways to integrate useful machine-learning techniques into products like LeagueComp, connecting what I learn to real application needs.",
+    title: "Bringing learned ranking into LeagueComp",
+    text: "Exploring how learned matchup and composition models can augment LeagueComp’s heuristic recommendation engine using real game telemetry.",
   },
 ];
 
@@ -99,13 +99,13 @@ export default function AboutPage() {
             <h1>About me</h1>
             <div className="about-introduction">
               <p>
-                I’m Junjie Liu, a UC Santa Barbara Computer Science graduate, now pursuing an
-                online Master of Computer Science at UIUC part-time, and a software engineer who enjoys following a problem through the whole system.
+                I’m Junjie Liu, a UC Santa Barbara Computer Science graduate and part-time
+                online UIUC MCS student focused on full-stack and applied AI software engineering.
               </p>
               <p>
-                My projects span full-stack web applications, desktop integrations, mobile
-                products, data systems, and AI-assisted experiences. Across each one, I care
-                about making the technical parts work together in service of a clear product.
+                My projects span full-stack web platforms, real-time desktop integrations,
+                mobile apps, vector search, and MCP-powered AI assistants. Across each one, I
+                care about making the technical parts connect cleanly in service of a real user need.
               </p>
             </div>
           </div>
@@ -139,7 +139,7 @@ export default function AboutPage() {
 
       <section className="page-shell about-detail-section" aria-labelledby="current-focus-title">
         <div className="about-section-heading">
-          <h2 id="current-focus-title">Currently learning AI and machine learning</h2>
+          <h2 id="current-focus-title">Deepening ML modeling &amp; evaluation</h2>
         </div>
         <div className="about-detail-list">
           {currentFocusDetails.map((detail) => (
@@ -203,19 +203,19 @@ export default function AboutPage() {
         <div className="page-shell about-current-inner">
           <h2>Open to full-time roles</h2>
           <p>
-            I’m currently seeking a full-time software engineering opportunity where I
-            can contribute across product and systems while continuing to grow alongside
-            an experienced team.
+            I’m currently seeking a full-time Full-Stack or Applied AI software engineering
+            opportunity where I can contribute across product and systems while continuing
+            to grow alongside an experienced team.
           </p>
           <div className="about-links">
             <Link className="text-link" href="/projects">
-              See my projects <ArrowUpRightIcon />
+              See my projects <ArrowRightIcon />
             </Link>
             <Link className="text-link" href="/background">
-              View my background <ArrowUpRightIcon />
+              Coursework &amp; background <ArrowRightIcon />
             </Link>
-            <Link className="text-link" href="/#contact">
-              Get in touch <ArrowUpRightIcon />
+            <Link className="text-link" href="/contact">
+              Get in touch <ArrowRightIcon />
             </Link>
           </div>
         </div>
