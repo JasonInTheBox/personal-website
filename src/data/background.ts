@@ -29,8 +29,8 @@ export const experience = [
     technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Supabase pgvector", "Gemini API", "FastMCP", "Railway"],
     points: [
       "Rebuilt Planet Labs' public story platform on a 5-person agile team, turning 35,000+ stories labeled with raw internal codes into a searchable, map-based site organized by location, date, and theme.",
-      "Designed the React frontend and built the platform's first search feature, using vector embeddings in Supabase pgvector to return semantic results in under 1 second.",
-      "Owned the AI chatbot end to end, developing an 18-tool MCP server supporting story and image retrieval, geospatial and date filtering, and contextual follow-up questions.",
+      "Designed the React frontend and built the platform's first search feature, which finds stories by meaning in under 1 second (vector embeddings in Supabase pgvector).",
+      "Owned the AI chatbot end to end: it finds stories and images, filters by place and date, and answers follow-up questions (Gemini with an 18-tool MCP server).",
     ],
   },
 ];

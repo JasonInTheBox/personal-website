@@ -26,10 +26,7 @@ export const metadata: Metadata = {
     siteName: "Junjie Liu Portfolio",
   },
   twitter: {
-    card: "summary",
-    title: "Junjie Liu | Full-Stack & Applied AI Software Engineer",
-    description:
-      "UC Santa Barbara Computer Science graduate and part-time UIUC MCS student building full-stack, applied AI, and desktop applications.",
+    card: "summary_large_image",
   },
 };
 

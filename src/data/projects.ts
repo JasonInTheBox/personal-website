@@ -35,12 +35,12 @@ export type Project = {
   };
 };
 
-// The first three are featured on the home page (Planet Story Explorer is featured in ExperienceBand above it).
+// The home page features the first three, skipping Planet Story Explorer (ExperienceBand already covers it).
 const projectOrder = [
   "direconnect",
+  "planet-story-explorer",
   "leaguecomp",
   "mushroom-zi",
-  "planet-story-explorer",
   "skillscan",
 ];
 
@@ -158,33 +158,33 @@ export const projects: Project[] = [
   {
     slug: "direconnect",
     title: "DireConnect",
-    eyebrow: "Full-stack email platform · Solo build",
+    eyebrow: "Email & loyalty platform · Solo build",
     description:
-      "A full-stack email marketing platform for small businesses, piloted with a local business: ~200 campaign emails sent to existing customers, with ~16% returning to redeem the offered discount.",
+      "An email marketing and loyalty platform for small businesses. In a pilot with a local business, 200 campaign emails went to existing customers and ~16% returned to redeem the offered discount.",
     built:
-      "Designed multi-tenant REST APIs and a PostgreSQL schema with Prisma and Zod validation, then offloaded campaign delivery to background BullMQ + Redis workers so large sends never block API traffic. Dockerized services run on Railway and Render with the Next.js frontend on Vercel, backed by GitHub Actions CI running 312 Vitest unit tests and 174 Playwright E2E tests on every push.",
+      "Designed multi-tenant REST APIs and a PostgreSQL schema with Prisma and Zod validation, then offloaded campaign delivery to background BullMQ + Redis workers so large sends never block API traffic. Later added a points-based loyalty program, a customer portal, and a public business directory. The Next.js apps run on Vercel and the API and worker on Render, with Supabase for the database and sign-in. GitHub Actions runs 430 unit tests and 190 Playwright E2E tests on every pull request.",
     ownership:
-      "Solo developer — architected the full stack, database schema, async job queue, Docker deployment, and CI/CD test suite, and ran the local business pilot.",
+      "Solo developer — architected the full stack, database schema, async job queue, loyalty program, customer portal, deployment, and CI test suite, and ran the local business pilot.",
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
       "Express.js",
       "PostgreSQL",
+      "Supabase",
       "Prisma",
       "Redis",
       "BullMQ",
       "Docker",
       "Vercel",
-      "Railway",
       "Render",
       "AWS (earlier deployment)",
     ],
-    highlights: ["Local pilot · ~16% redeemed", "BullMQ + Redis workers", "486 automated tests in CI"],
+    highlights: ["Local pilot · ~16% redeemed", "Loyalty program + customer portal", "620 automated tests"],
     metrics: [
       { value: "~16%", label: "Local pilot redemption" },
-      { value: "312", label: "Vitest unit tests" },
-      { value: "174", label: "Playwright E2E tests" },
+      { value: "430", label: "Vitest unit tests" },
+      { value: "190", label: "Playwright E2E tests" },
     ],
     github: "https://github.com/JasonInTheBox/DireConnect",
     website: "https://direconnect.app/",
@@ -195,12 +195,12 @@ export const projects: Project[] = [
       problem:
         "Small local businesses rarely have the budget or time for enterprise marketing suites, yet they still need a reliable, consent-first way to reach repeat customers without risking deliverability or leaking data across accounts.",
       architecture: [
-        "Next.js, React, and TypeScript on Vercel serve the business-owner dashboard and campaign builder.",
+        "Two Next.js apps on Vercel share one domain: a business console for campaigns and loyalty rewards, and a customer portal with a public business directory.",
         "An Express REST API validates every payload with Zod and enforces business-scoped multi-tenant access.",
-        "PostgreSQL with Prisma stores business accounts, opted-in customers, campaigns, and delivery logs.",
-        "Redis and BullMQ decouple campaign dispatch into background workers running in Docker on Railway and Render.",
-        "The first deployment ran on AWS (ECS/Fargate); I later moved it to Vercel, Railway, and Render to cut hosting costs.",
-        "GitHub Actions CI/CD runs 312 Vitest unit tests and 174 Playwright E2E tests on every push.",
+        "Supabase provides sign-in and PostgreSQL; Prisma manages businesses, opted-in customers, campaigns, delivery logs, and loyalty points.",
+        "Redis and BullMQ hand campaign sends to a background worker that runs beside the API on Render and delivers through Resend.",
+        "The first deployment ran on AWS (ECS/Fargate); I later moved it to Vercel and Render to cut hosting costs.",
+        "GitHub Actions runs 430 Vitest unit tests and 190 Playwright E2E tests on every pull request, and builds Docker images for the API and worker.",
       ],
       decisions: [
         {
@@ -216,7 +216,7 @@ export const projects: Project[] = [
         {
           title: "Heavy automated test coverage before real-world pilot",
           detail:
-            "Investing in 486 unit and E2E tests caught auth, consent-toggle, and delivery edge cases before sending ~200 real emails for a local business.",
+            "Investing early in unit and E2E tests caught auth, consent-toggle, and delivery edge cases before sending 200 real emails for a local business.",
         },
       ],
     },

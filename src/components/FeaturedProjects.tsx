@@ -3,7 +3,9 @@ import { ArrowRightIcon } from "@/components/Icons";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { projects } from "@/data/projects";
 
-const FEATURED_COUNT = 3;
+const featuredProjects = projects
+  .filter((project) => project.slug !== "planet-story-explorer")
+  .slice(0, 3);
 
 export function FeaturedProjects() {
   return (
@@ -19,7 +21,7 @@ export function FeaturedProjects() {
       </div>
 
       <ol className="featured-list">
-        {projects.slice(0, FEATURED_COUNT).map((project, index) => (
+        {featuredProjects.map((project, index) => (
           <li key={project.slug}>
             <article className="featured-project">
               <Link

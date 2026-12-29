@@ -9,12 +9,12 @@ const snapshotItems = [
   {
     label: "Target Roles",
     value: "Full-Stack SWE · Applied AI Engineer",
-    detail: "End-to-end product engineering across UI, APIs, data models, and LLM/RAG systems",
+    detail: "Web, desktop, and AI features, from the interface to the database",
   },
   {
     label: "Selected Proof",
-    value: "<1 s pgvector search · 18-tool MCP · 486 CI tests",
-    detail: "Shipped across an industry capstone, a local business pilot, and an active desktop beta",
+    value: "AI search across 35,000+ satellite stories",
+    detail: "Built with Planet Labs, alongside an email platform piloted by a local business and a desktop app in private beta",
   },
   {
     label: "Education",

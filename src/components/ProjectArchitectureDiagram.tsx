@@ -381,7 +381,7 @@ function DireConnectDiagram() {
       className="arch-diagram-svg"
       viewBox="0 0 860 286"
       role="img"
-      aria-label="DireConnect architecture: Next.js frontend on Vercel talks to an Express REST API with Zod validation, persisting data in PostgreSQL via Prisma and queueing sends in Redis/BullMQ for Dockerized background workers, verified by GitHub Actions CI with 312 Vitest and 174 Playwright tests."
+      aria-label="DireConnect architecture: two Next.js apps on Vercel, a business console and a customer portal, talk to an Express REST API on Render with Zod validation, persisting data in Supabase PostgreSQL via Prisma and queueing sends in Redis/BullMQ for a background worker on Render, verified by GitHub Actions with 430 Vitest and 190 Playwright tests."
     >
       <ArrowDefs />
       {/* Left: Next.js */}
@@ -390,9 +390,9 @@ function DireConnectDiagram() {
         y={72}
         w={164}
         h={82}
-        kicker="Web App · Vercel"
+        kicker="Web Apps · Vercel"
         title="Next.js + React"
-        sub="Dashboard & campaigns"
+        sub="Console & portal"
       />
 
       {/* Middle-Left: Express + Zod */}
@@ -401,7 +401,7 @@ function DireConnectDiagram() {
         y={72}
         w={172}
         h={82}
-        kicker="REST API · Docker"
+        kicker="REST API · Render"
         title="Express + Zod"
         sub="Tenant-scoped routes"
         accent
@@ -413,8 +413,8 @@ function DireConnectDiagram() {
         y={22}
         w={170}
         h={78}
-        kicker="Persistence"
-        title="PostgreSQL"
+        kicker="Data & Sign-in"
+        title="Supabase Postgres"
         sub="Prisma ORM schema"
       />
 
@@ -436,8 +436,8 @@ function DireConnectDiagram() {
         y={128}
         w={150}
         h={78}
-        kicker="Railway / Render"
-        title="Send Workers"
+        kicker="Render"
+        title="Send Worker"
         sub="Retries & delivery logs"
       />
 
@@ -460,7 +460,7 @@ function DireConnectDiagram() {
         fontSize="10.5"
         fontWeight="600"
       >
-        GITHUB ACTIONS CI/CD
+        GITHUB ACTIONS CI
       </text>
       <text
         x={208}
@@ -469,7 +469,7 @@ function DireConnectDiagram() {
         fontFamily="var(--font-rounded)"
         fontSize="11.5"
       >
-        312 Vitest unit tests · 174 Playwright E2E tests on every push · Dockerized API &amp; worker deploys
+        430 Vitest unit tests · 190 Playwright E2E tests on every pull request · Docker image builds
       </text>
 
       {/* Next.js -> Express */}

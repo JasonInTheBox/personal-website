@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     openGraph: {
       title: `${project.title} | Junjie Liu`,
       description: project.description,
+      images: project.image,
     },
   };
 }
