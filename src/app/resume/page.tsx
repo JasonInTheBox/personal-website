@@ -46,7 +46,10 @@ export default function ResumePage() {
               student focused on Full-Stack and Applied AI software engineering. Experienced
               shipping React/Next.js frontends, typed Node.js and FastAPI backends,
               PostgreSQL/pgvector semantic search, MCP tool servers, and Redis/BullMQ
-              background workers. Based in Santa Barbara, CA, and open to relocation.
+              background workers. Since graduating in June 2026, has taken LeagueComp into
+              private beta, started Mushroom Zi, and continued developing DireConnect. Based in
+              Santa Barbara, CA, and open to relocation. Authorized to work in the U.S., no
+              sponsorship needed.
             </p>
           </div>
         </section>

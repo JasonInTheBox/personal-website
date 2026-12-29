@@ -23,8 +23,8 @@ export const education = [
 
 export const experience = [
   {
-    role: "Software Engineer - Industry Capstone",
-    organization: "Planet Labs · UC Santa Barbara",
+    role: "Capstone Engineer",
+    organization: "Planet Labs · UCSB industry partner",
     dates: "September 2025 – March 2026",
     technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Supabase pgvector", "Gemini API", "FastMCP", "Railway"],
     points: [
@@ -86,7 +86,7 @@ export const skillGroups = [
   },
   {
     title: "Backend",
-    items: ["Node.js", "Express.js", "FastAPI", "Django", "REST APIs", "WebSockets"],
+    items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "WebSockets"],
   },
   {
     title: "AI/ML",

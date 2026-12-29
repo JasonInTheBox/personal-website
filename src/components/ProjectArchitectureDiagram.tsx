@@ -530,9 +530,9 @@ function MushroomZiDiagram() {
   return (
     <svg
       className="arch-diagram-svg"
-      viewBox="0 0 860 250"
+      viewBox="0 0 860 380"
       role="img"
-      aria-label="Mushroom Zi architecture: Offline Python validation and indexing pipeline processes 1,072 bilingual records into a 104 KB static search index shipped to the Next.js browser reader for private on-device search with Hit@5 0.90 and MRR 0.83."
+      aria-label="Mushroom Zi architecture: Offline Python validation and indexing pipeline processes 502 bilingual passages into a 1,006-record static search index, about 100 KB compressed, shipped to the Next.js browser reader for private on-device search, checked against a fixed set of ten bilingual queries. Separately, a private assistant prototype uses FastAPI, BGE-M3 retrieval, LangGraph and LangChain, and Qwen3 8B served locally by Ollama."
     >
       <ArrowDefs />
       {/* Build-time Pipeline */}
@@ -542,8 +542,8 @@ function MushroomZiDiagram() {
         w={188}
         h={84}
         kicker="Corpus"
-        title="1,072 Source Records"
-        sub="20 books · 34 commentaries"
+        title="502 Bilingual Passages"
+        sub="20 books · Legge translation"
       />
       <NodeBox
         x={256}
@@ -561,7 +561,7 @@ function MushroomZiDiagram() {
         w={154}
         h={84}
         kicker="Static Artifact"
-        title="~104 KB Index"
+        title="~100 KB Index"
         sub="Shipped with bundle"
       />
       <NodeBox
@@ -594,7 +594,7 @@ function MushroomZiDiagram() {
         fontSize="10"
         fontWeight="600"
       >
-        RETRIEVAL EVALUATION (BILINGUAL SET)
+        SEARCH REGRESSION CHECKS (BILINGUAL SET)
       </text>
       <text
         x={34}
@@ -604,7 +604,7 @@ function MushroomZiDiagram() {
         fontSize="12"
         fontWeight="600"
       >
-        Hit@5: 0.90 · MRR: 0.83 · GitHub Actions automated checks
+        10 fixed queries · Right passage ranked first on all 10
       </text>
 
       <rect
@@ -634,7 +634,7 @@ function MushroomZiDiagram() {
         fontFamily="var(--font-rounded)"
         fontSize="11.5"
       >
-        Queries never leave the browser · AI notes clearly labeled
+        Searches never leave the browser · AI notes clearly labeled
       </text>
 
       {/* Arrows */}
@@ -670,6 +670,67 @@ function MushroomZiDiagram() {
         strokeDasharray="4 4"
         fill="none"
         markerEnd="url(#arch-arrow-muted)"
+      />
+
+      {/* Private assistant prototype */}
+      <EdgeLabel x={18} y={262} text="PRIVATE ASSISTANT PROTOTYPE" anchor="start" />
+      <NodeBox
+        x={18}
+        y={278}
+        w={188}
+        h={84}
+        kicker="Assistant API"
+        title="FastAPI"
+        sub="Validates questions"
+      />
+      <NodeBox
+        x={256}
+        y={278}
+        w={186}
+        h={84}
+        kicker="Retrieval"
+        title="BGE-M3 Embeddings"
+        sub="Hugging Face model"
+      />
+      <NodeBox
+        x={492}
+        y={278}
+        w={154}
+        h={84}
+        kicker="Workflow"
+        title="LangGraph"
+        sub="LangChain model calls"
+      />
+      <NodeBox
+        x={684}
+        y={278}
+        w={158}
+        h={84}
+        kicker="Local LLM"
+        title="Qwen3 8B"
+        sub="Served by Ollama"
+        accent
+      />
+      <path
+        d="M 206 320 L 254 320"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+        fill="none"
+        markerEnd="url(#arch-arrow)"
+      />
+      <path
+        d="M 442 320 L 490 320"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+        fill="none"
+        markerEnd="url(#arch-arrow)"
+      />
+      <path
+        d="M 646 320 L 682 320"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+        fill="none"
+        markerEnd="url(#arch-arrow)"
       />
     </svg>
   );
@@ -805,7 +866,7 @@ export function ProjectArchitectureDiagram({ slug }: ProjectArchitectureDiagramP
       break;
     case "mushroom-zi":
       diagram = <MushroomZiDiagram />;
-      caption = "Offline Python validation and indexing pipeline producing a 104 KB on-device search bundle for private bilingual lookup.";
+      caption = "Offline Python validation and indexing pipeline producing a ~100 KB on-device search bundle, alongside a private assistant prototype running on a local LLM.";
       break;
     case "skillscan":
       diagram = <SkillScanDiagram />;

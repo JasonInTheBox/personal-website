@@ -37,8 +37,8 @@ export type Project = {
 
 // The first three are featured on the home page (Planet Story Explorer is featured in ExperienceBand above it).
 const projectOrder = [
-  "leaguecomp",
   "direconnect",
+  "leaguecomp",
   "mushroom-zi",
   "planet-story-explorer",
   "skillscan",
@@ -61,11 +61,11 @@ export const projects: Project[] = [
       { value: "~3 s", label: "Ranked pick response" },
       { value: "100+", label: "Tracked beta games" },
     ],
-    github: "https://github.com/JasonInTheBox/LeagueAssistant",
+    github: null,
     website: "https://leaguecomp.vercel.app/",
     image: "/projects/leaguecomp.png",
     repositoryNote:
-      "Private GitHub repository — source code cannot be publicized while under Riot developer policy review.",
+      "Source code can’t be released for technical reasons while the app awaits Riot approval. See the live site for a feature overview.",
     dates: "August 2026 – Present",
     status: "Private beta",
     details: {
@@ -178,6 +178,7 @@ export const projects: Project[] = [
       "Vercel",
       "Railway",
       "Render",
+      "AWS (earlier deployment)",
     ],
     highlights: ["Local pilot · ~16% redeemed", "BullMQ + Redis workers", "486 automated tests in CI"],
     metrics: [
@@ -198,6 +199,7 @@ export const projects: Project[] = [
         "An Express REST API validates every payload with Zod and enforces business-scoped multi-tenant access.",
         "PostgreSQL with Prisma stores business accounts, opted-in customers, campaigns, and delivery logs.",
         "Redis and BullMQ decouple campaign dispatch into background workers running in Docker on Railway and Render.",
+        "The first deployment ran on AWS (ECS/Fargate); I later moved it to Vercel, Railway, and Render to cut hosting costs.",
         "GitHub Actions CI/CD runs 312 Vitest unit tests and 174 Playwright E2E tests on every push.",
       ],
       decisions: [
@@ -222,35 +224,40 @@ export const projects: Project[] = [
   {
     slug: "mushroom-zi",
     title: "Mushroom Zi",
-    eyebrow: "Bilingual AI reader & search · Solo build",
+    eyebrow: "Bilingual AI learning platform · Solo build",
     description:
-      "A bilingual English/Chinese reader for all 20 books of the Analects, combining cited translations, 34 scholarly commentaries, and 59 footnotes—with privacy-preserving on-device search and clearly labeled AI commentary.",
+      "A bilingual English/Chinese platform for people learning the Analects, using AI to connect an ancient text to modern life. It pairs a reader for all 20 books and on-device search with a private assistant prototype that runs on a local LLM.",
     built:
-      "Built a Python validation and indexing pipeline over 1,072 source records and shipped fully on-device browser search (~104 KB index) so user queries never leave the device. Evaluated retrieval on a hand-reviewed bilingual query set, reaching Hit@5 0.90 and MRR 0.83.",
+      "Built a Python validation and indexing pipeline for 502 bilingual passages and shipped fully on-device browser search (1,006 records, ~100 KB compressed) so search queries never leave the device. A fixed set of English and Chinese queries checks search ranking for regressions. Now prototyping a conversational assistant: FastAPI connects the app to a local LLM served by Ollama, with LangGraph managing conversation state and LangChain handling model calls.",
     ownership:
-      "Solo developer — built the Python data-validation/indexing pipeline, bilingual evaluation harness, on-device search engine, and Next.js reader.",
+      "Solo developer — built the Python data-validation/indexing pipeline, bilingual evaluation harness, on-device search engine, Next.js reader, and local-LLM assistant prototype.",
     technologies: [
       "Next.js",
-      "React",
       "TypeScript",
-      "Tailwind CSS",
-      "Node.js",
       "Python",
       "FastAPI",
+      "LangGraph",
+      "LangChain",
+      "Ollama",
+      "Hugging Face",
+      "React",
+      "Tailwind CSS",
+      "Node.js",
       "GitHub Actions",
     ],
-    highlights: ["104 KB on-device index", "Hit@5 0.90 · MRR 0.83", "All 20 books, bilingual"],
+    highlights: ["502 bilingual passages", "~100 KB on-device index", "Local LLM prototype"],
     metrics: [
-      { value: "0.90", label: "Hit@5 bilingual retrieval" },
-      { value: "0.83", label: "Mean Reciprocal Rank" },
-      { value: "~104 KB", label: "On-device search index" },
+      { value: "502", label: "Bilingual passages" },
+      { value: "1,006", label: "Searchable records" },
+      { value: "~100 KB", label: "Compressed search index" },
     ],
     github: "https://github.com/JasonInTheBox/MushroomZi",
-    image: "/projects/mushroom-zi.png",
+    website: "https://mushroom-zi.vercel.app/",
+    image: "/projects/mushroom-zi-reader.png",
     references: [
       {
-        label: "Charles Muller’s translation of the Analects",
-        url: "http://www.acmuller.net/con-dao/analects.html",
+        label: "James Legge’s translation of the Analects (Project Gutenberg)",
+        url: "https://www.gutenberg.org/ebooks/4094",
       },
     ],
     dates: "October 2026 – Present",
@@ -259,26 +266,27 @@ export const projects: Project[] = [
       problem:
         "Classical texts like the Analects are difficult to study across English and Chinese without jumping between scattered translations, footnotes, and commentary—and most AI study tools blur the line between primary scholarship and generated text.",
       architecture: [
-        "A Python ingestion pipeline validates 1,072 bilingual source records, 34 commentaries, and 59 footnotes.",
-        "The pipeline compiles a compact ~104 KB search index shipped directly with the static frontend bundle.",
+        "A Python ingestion pipeline validates 502 passages across all 20 books, pairing the Chinese text with James Legge’s English translation.",
+        "The pipeline compiles a 1,006-record search index (~100 KB compressed) that ships with the static site.",
         "Next.js, React, TypeScript, and Tailwind CSS render side-by-side bilingual reading and instant client-side search.",
-        "FastAPI and GitHub Actions support backend workflows and automated validation checks.",
+        "For the private assistant prototype, FastAPI retrieves relevant passages with a Hugging Face embedding model (BGE-M3), then LangGraph and LangChain pass them to Qwen3 8B running locally in Ollama.",
+        "GitHub Actions runs validation, tests, and builds on every push.",
       ],
       decisions: [
         {
-          title: "104 KB client-side index over a hosted search server",
+          title: "~100 KB client-side index over a hosted search server",
           detail:
-            "Compiling the corpus into a tiny browser index delivers instant zero-latency search, zero server cost, and complete query privacy.",
+            "Compiling the corpus into a tiny browser index delivers instant search with no server cost, and search queries stay private.",
         },
         {
-          title: "Measurable IR evaluation on bilingual queries",
+          title: "Repeatable search checks on bilingual queries",
           detail:
-            "Instead of eyeballing search quality, I built a hand-reviewed English/Chinese eval set and iterated until retrieval reached Hit@5 0.90 and MRR 0.83.",
+            "Instead of eyeballing search quality, I built a fixed set of ten English and Chinese queries with known target passages. The current index ranks the right passage first for all ten, so a ranking regression shows up immediately.",
         },
         {
-          title: "Explicit separation of scholarly vs. AI commentary",
+          title: "Explicit separation of source text and AI notes",
           detail:
-            "Cited translations and classical commentaries are stored and rendered distinctly from clearly labeled AI-generated notes so readers always know the source.",
+            "The Chinese text and Legge’s cited translation are stored and rendered separately from clearly labeled AI-generated reading notes so readers always know the source.",
         },
       ],
     },
@@ -303,7 +311,7 @@ export const projects: Project[] = [
     github: null,
     image: "/projects/skillscan.png",
     repositoryNote: "Academic project · source code cannot be released publicly",
-    dates: "January 2025 – March 2026",
+    dates: "January 2026 – March 2026",
     status: "Completed",
     details: {
       problem:

@@ -17,8 +17,9 @@ export default function ContactPage() {
         <h1>Get in touch</h1>
         <p>
           I’m seeking full-time Full-Stack and Applied AI software engineering roles.
-          Based in Santa Barbara, CA and open to relocation—happy to chat about a role,
-          walk through a system architecture, or discuss what your team is building.
+          Based in Santa Barbara, CA and open to relocation. Authorized to work in the
+          U.S., no sponsorship needed. Happy to chat about a role, walk through a system
+          architecture, or discuss what your team is building.
         </p>
       </header>
 

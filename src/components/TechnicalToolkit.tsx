@@ -11,7 +11,8 @@ const toolAliases: Record<string, string[]> = {
   "pgvector": ["supabase pgvector"],
   "supabase": ["supabase pgvector"],
   "vector search": ["supabase pgvector"],
-  "rag": ["supabase pgvector", "gemini api", "fastmcp"],
+  "rag": ["supabase pgvector", "gemini api", "fastmcp", "langgraph"],
+  "aws": ["aws (earlier deployment)"],
   "gemini api": ["gemini api", "gemini"],
   "rest apis": ["express.js", "fastapi", "flask"],
 };
@@ -94,7 +95,7 @@ export function TechnicalToolkit() {
                 ))}
               </span>
             ) : (
-              <span>Part of my core engineering &amp; CS coursework toolkit.</span>
+              <span>Used in coursework, academic projects, or everyday development.</span>
             )}
           </div>
           <button

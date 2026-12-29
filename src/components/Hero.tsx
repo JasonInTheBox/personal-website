@@ -19,12 +19,12 @@ const snapshotItems = [
   {
     label: "Education",
     value: "UIUC MCS ('28) · UCSB B.S. CS ('26)",
-    detail: "Part-time online Master's alongside full-time software engineering work",
+    detail: "Pursuing a part-time online Master's while building and shipping my own projects",
   },
   {
     label: "Location & Status",
     value: "Santa Barbara, CA · Open to relocation",
-    detail: "Available for full-time roles · Bilingual (English & Mandarin)",
+    detail: "Authorized to work in the U.S., no sponsorship needed · Bilingual (English & Mandarin)",
   },
 ];
 
@@ -39,8 +39,9 @@ export function Hero() {
           </h1>
           <p className="hero-lede">
             UC Santa Barbara Computer Science graduate and part-time UIUC MCS student.
-            I build reliable web, desktop, and AI-enabled products end to end—from
-            React interfaces and typed APIs to vector search, MCP tool servers, and background queues.
+            Since graduating in June 2026, I’ve taken a real-time desktop app into private beta,
+            started a bilingual AI learning platform, and kept developing an email platform
+            piloted with a local business.
           </p>
           <p className="hero-status">
             <span aria-hidden="true" />

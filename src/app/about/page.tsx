@@ -30,7 +30,7 @@ const qualities = [
 const currentFocusDetails = [
   {
     title: "From applied AI systems to ML modeling",
-    text: "Building on my production work with pgvector retrieval, FastMCP tool servers, and Python indexing pipelines, I’m deepening my foundations in model training and evaluation through UIUC’s MCS program.",
+    text: "Building on my project work with pgvector retrieval, FastMCP tool servers, and Python indexing pipelines, I’m deepening my foundations in model training and evaluation through UIUC’s MCS program.",
   },
   {
     title: "Hands-on with PyTorch",
