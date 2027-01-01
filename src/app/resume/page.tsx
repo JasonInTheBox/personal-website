@@ -21,6 +21,9 @@ export default function ResumePage() {
             <p className="section-label">Résumé</p>
             <h1>{siteConfig.name}</h1>
             <p className="resume-role">{siteConfig.role}</p>
+            <a className="text-link resume-email" href={`mailto:${siteConfig.email}`}>
+              {siteConfig.email}
+            </a>
           </div>
         </div>
         <div className="resume-contact">

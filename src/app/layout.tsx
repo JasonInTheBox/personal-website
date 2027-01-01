@@ -17,10 +17,8 @@ export const metadata: Metadata = {
   applicationName: "Junjie Liu Portfolio",
   authors: [{ name: "Junjie Liu" }],
   keywords: ["Junjie Liu", "software engineer", "full-stack", "applied AI", "UC Santa Barbara", "UIUC MCS", "portfolio"],
+  // No title or description here: pages would inherit them instead of using their own.
   openGraph: {
-    title: "Junjie Liu | Full-Stack & Applied AI Software Engineer",
-    description:
-      "UC Santa Barbara Computer Science graduate and part-time UIUC MCS student building full-stack, applied AI, and desktop applications.",
     type: "website",
     locale: "en_US",
     siteName: "Junjie Liu Portfolio",

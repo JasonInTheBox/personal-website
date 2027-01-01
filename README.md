@@ -22,9 +22,10 @@ The website is designed to provide a quick overview of my work while keeping mor
 
 Featured projects include:
 
-* **League Assistant** — Desktop companion application integrating with the League of Legends client using Electron, WebSockets, APIs, and recommendation logic.
+* **LeagueComp** — Windows companion app for League of Legends, in private beta, that recommends champions and builds live during champion select. Built with Electron, React, and WebSockets.
 * **Planet Story Explorer** — Interactive geospatial exploration platform for 35,000+ Planet Stories with AI-assisted search and discovery.
-* **DireConnect** — Full-stack business campaign management application with authentication, authorization, REST APIs, and PostgreSQL.
+* **DireConnect** — Email marketing and loyalty platform for small businesses, piloted with a local business. Built with Next.js, Express, PostgreSQL, and Redis.
+* **Mushroom Zi** — Bilingual English/Chinese reader for the Analects with on-device search and a private AI assistant prototype.
 * **SkillScan** — Mobile application built with React Native and AI integration.
 
 ## Tech Stack

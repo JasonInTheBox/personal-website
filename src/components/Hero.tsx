@@ -73,7 +73,7 @@ export function Hero() {
         <aside className="hero-snapshot" aria-label="Engineering at a glance">
           <div className="hero-snapshot-header">
             <span className="hero-snapshot-kicker">At a glance</span>
-            <span className="status-badge">SWE · 2026</span>
+            <span className="status-badge">SWE</span>
           </div>
           <dl className="hero-snapshot-list">
             {snapshotItems.map((item) => (

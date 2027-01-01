@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HolidayToggle } from "@/components/HolidayToggle";
 import { CloseIcon, MenuIcon } from "@/components/Icons";
 import { navigation } from "@/data/site";
@@ -10,6 +10,20 @@ import { navigation } from "@/data/site";
 export function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      menuButtonRef.current?.focus();
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -42,6 +56,7 @@ export function Navbar() {
         </div>
 
         <button
+          ref={menuButtonRef}
           className="menu-button"
           type="button"
           aria-expanded={isOpen}

@@ -1518,13 +1518,15 @@ button {
     overflow: hidden;
     max-height: 0;
     opacity: 0;
-    transition: max-height 240ms ease, opacity 160ms ease;
+    visibility: hidden;
+    transition: max-height 240ms ease, opacity 160ms ease, visibility 240ms;
   }
 
   .mobile-nav-open {
     max-height: 390px;
     border-top: 1px solid var(--line);
     opacity: 1;
+    visibility: visible;
   }
 
   .mobile-nav-inner {
@@ -1841,8 +1843,13 @@ button {
 
   .contact-channel-list > a,
   .contact-channel-list > div {
-    grid-template-columns: 42px 1fr auto;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
     gap: 0.85rem;
+  }
+
+  .contact-channel-list strong {
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
   }
 
 }
@@ -3358,6 +3365,10 @@ html[data-holiday="thanksgiving"] {
   margin-top: 0.75rem;
 }
 
+.resume-email {
+  margin-top: 0.35rem;
+}
+
 .resume-summary div > p {
   margin-top: 0;
 }
@@ -3621,6 +3632,18 @@ html[data-holiday="thanksgiving"] {
 
 .wordmark {
   justify-self: start;
+  white-space: nowrap;
+}
+
+/* Longer theme names don't fit beside the wordmark here; the label stays available to screen readers. */
+@media (max-width: 360px) {
+  .holiday-toggle span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 .nav-center {
