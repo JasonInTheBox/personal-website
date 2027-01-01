@@ -3,14 +3,12 @@ export type HolidayThemeId =
   | "new-year"
   | "lunar-new-year"
   | "spring"
-  | "halloween"
-  | "thanksgiving";
+  | "autumn";
 
 export type HolidayConfig = {
   id: HolidayThemeId;
   label: string;
   icon: string;
-  particleChar: string;
 };
 
 const HOLIDAYS: Record<HolidayThemeId, HolidayConfig> = {
@@ -18,37 +16,26 @@ const HOLIDAYS: Record<HolidayThemeId, HolidayConfig> = {
     id: "christmas",
     label: "Christmas",
     icon: "🎄",
-    particleChar: "❄",
   },
   "new-year": {
     id: "new-year",
     label: "New Year",
     icon: "✨",
-    particleChar: "✦",
   },
   "lunar-new-year": {
     id: "lunar-new-year",
     label: "Lunar New Year",
     icon: "🏮",
-    particleChar: "✦",
   },
   spring: {
     id: "spring",
     label: "Spring",
     icon: "🌸",
-    particleChar: "❀",
   },
-  halloween: {
-    id: "halloween",
+  autumn: {
+    id: "autumn",
     label: "Autumn",
-    icon: "🎃",
-    particleChar: "🍂",
-  },
-  thanksgiving: {
-    id: "thanksgiving",
-    label: "Thanksgiving",
-    icon: "🍁",
-    particleChar: "🍁",
+    icon: "🍂",
   },
 };
 
@@ -64,6 +51,5 @@ export function getNearestHoliday(date: Date = new Date()): HolidayConfig | null
   if ((month === 1 && day >= 11) || (month === 2 && day <= 22)) return HOLIDAYS["lunar-new-year"];
   if (month <= 5) return HOLIDAYS.spring;
   if (month <= 8) return null;
-  if (month === 11) return HOLIDAYS.thanksgiving;
-  return HOLIDAYS.halloween;
+  return HOLIDAYS.autumn;
 }

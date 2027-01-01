@@ -1878,6 +1878,7 @@ button {
     background: white;
   }
 
+  .holiday-overlay,
   .site-header,
   .site-footer,
   .resume-pdf-disclosure,
@@ -3028,15 +3029,14 @@ html[data-holiday="lunar-new-year"] {
 }
 
 html[data-holiday="spring"] {
-  --accent: #2d6b57;
-  --blue: #2d6b57;
-  --blue-dark: #1e4f3f;
-  --paper: #fcf9f9;
-  --paper-deep: #f5ecee;
+  --accent: #a83a64;
+  --blue: #a83a64;
+  --blue-dark: #822a4b;
+  --paper: #fdf8f9;
+  --paper-deep: #f8e9ee;
 }
 
-html[data-holiday="halloween"],
-html[data-holiday="thanksgiving"] {
+html[data-holiday="autumn"] {
   --accent: #9c4a1a;
   --blue: #9c4a1a;
   --blue-dark: #75340f;
@@ -3044,129 +3044,273 @@ html[data-holiday="thanksgiving"] {
   --paper-deep: #f4eadf;
 }
 
-/* Non-blocking Holiday Overlay */
+/* Seasonal decorations: below the header, behind all page content */
 .holiday-overlay {
   position: fixed;
-  inset: 0;
-  z-index: 60;
+  inset: 77px 0 0;
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
 }
 
 .holiday-lights {
-  position: fixed;
   display: flex;
-  justify-content: space-between;
-  pointer-events: none;
 }
 
-.holiday-lights-top {
-  top: 2px;
-  right: 18px;
-  left: 18px;
+.light-swag {
+  position: relative;
+  flex: 1;
+  height: 40px;
 }
 
-.holiday-lights-left {
-  top: 32px;
-  bottom: 32px;
-  left: 6px;
-  flex-direction: column;
-}
-
-.holiday-lights-right {
-  top: 32px;
-  right: 6px;
-  bottom: 32px;
-  flex-direction: column;
+.light-swag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #3d4a40;
+  stroke-width: 1.5;
 }
 
 .bulb {
-  display: block;
-  width: 9px;
-  height: 12px;
-  border-radius: 50% 50% 60% 60%;
-  opacity: 0.85;
-  animation: holiday-twinkle 2.4s ease-in-out infinite;
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  margin-left: -5px;
+  border-radius: 40% 40% 60% 60%;
+  animation: holiday-glow 3.2s ease-in-out infinite;
 }
 
 .bulb-0 {
   background: #d63b3b;
-  box-shadow: 0 0 8px rgba(214, 59, 59, 0.55);
 }
 
 .bulb-1 {
   background: #2b8a57;
-  box-shadow: 0 0 8px rgba(43, 138, 87, 0.55);
-  animation-delay: 0.6s;
+  animation-delay: -0.8s;
 }
 
 .bulb-2 {
   background: #eab308;
-  box-shadow: 0 0 8px rgba(234, 179, 8, 0.6);
-  animation-delay: 1.2s;
+  animation-delay: -1.6s;
 }
 
 .bulb-3 {
-  background: #fff3d1;
-  box-shadow: 0 0 8px rgba(255, 243, 209, 0.8);
-  animation-delay: 1.8s;
+  background: #f0c987;
+  animation-delay: -2.4s;
 }
 
-.holiday-ribbon {
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), #d99b26, var(--accent));
-}
-
-.holiday-particles {
-  position: fixed;
-  inset: 0;
-}
-
-.holiday-particle {
+.holiday-piece {
+  --sway: 14px;
   position: absolute;
-  top: -2rem;
-  color: color-mix(in srgb, var(--accent) 42%, #ffffff);
+  top: -3rem;
   opacity: 0;
   animation: holiday-fall linear infinite;
 }
 
-@keyframes holiday-twinkle {
+.holiday-sway,
+.holiday-turn {
+  display: block;
+  animation: holiday-sway 4s ease-in-out calc(var(--i) * -0.6s) infinite alternate;
+}
+
+.holiday-turn {
+  animation-name: holiday-spin;
+  animation-duration: 20s;
+  animation-timing-function: linear;
+  animation-direction: normal;
+}
+
+.holiday-overlay-spring .holiday-piece {
+  --sway: 22px;
+}
+
+.holiday-overlay-spring .holiday-sway {
+  animation-duration: 2.8s;
+}
+
+.holiday-overlay-spring .holiday-turn {
+  animation: holiday-flutter 2.8s ease-in-out calc(var(--i) * -0.6s) infinite alternate;
+}
+
+.holiday-overlay-autumn .holiday-piece {
+  --sway: 34px;
+}
+
+.holiday-overlay-autumn .holiday-sway {
+  animation-duration: 2.1s;
+}
+
+/* Same timing as the sway, so a leaf tilts as it swings. */
+.holiday-overlay-autumn .holiday-turn {
+  animation: holiday-rock 2.1s ease-in-out calc(var(--i) * -0.6s) infinite alternate;
+}
+
+.holiday-sparkle {
+  position: absolute;
+  opacity: 0;
+  animation: holiday-sparkle ease-in-out infinite;
+}
+
+.holiday-lantern {
+  position: absolute;
+  top: 0;
+  left: 1.5%;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  transform-origin: 50% 0;
+  animation: holiday-hang 2.8s ease-in-out infinite alternate;
+}
+
+.holiday-lantern::before {
+  display: block;
+  width: 1px;
+  height: 34px;
+  margin: 0 auto -3px;
+  background: #a62626;
+  content: "";
+}
+
+.holiday-lantern:nth-child(2) {
+  right: 1.5%;
+  left: auto;
+  animation-duration: 3.3s;
+  animation-delay: -1.3s;
+}
+
+.holiday-lantern:nth-child(3) {
+  left: 5.5%;
+  font-size: 2rem;
+  animation-duration: 3s;
+  animation-delay: -2.6s;
+}
+
+.holiday-lantern:nth-child(4) {
+  right: 5.5%;
+  left: auto;
+  font-size: 2rem;
+  animation-duration: 3.6s;
+  animation-delay: -0.7s;
+}
+
+.holiday-lantern:nth-child(n + 3)::before {
+  height: 92px;
+}
+
+@keyframes holiday-glow {
   0%,
   100% {
-    opacity: 0.45;
-    transform: scale(0.92);
+    opacity: 0.5;
   }
   50% {
-    opacity: 0.95;
-    transform: scale(1.08);
+    opacity: 1;
   }
 }
 
 @keyframes holiday-fall {
   0% {
     opacity: 0;
-    transform: translateY(-2vh) translateX(0) rotate(0deg);
+    transform: translateY(0);
   }
-  12% {
-    opacity: 0.55;
-  }
-  88% {
-    opacity: 0.45;
+  10%,
+  85% {
+    opacity: 0.8;
   }
   100% {
     opacity: 0;
-    transform: translateY(102vh) translateX(24px) rotate(180deg);
+    transform: translateY(calc(100vh + 3rem));
   }
 }
 
+@keyframes holiday-sway {
+  from {
+    transform: translateX(calc(var(--sway) * -1));
+  }
+  to {
+    transform: translateX(var(--sway));
+  }
+}
+
+@keyframes holiday-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes holiday-flutter {
+  from {
+    transform: rotate(-30deg) rotateY(0);
+  }
+  to {
+    transform: rotate(50deg) rotateY(65deg);
+  }
+}
+
+@keyframes holiday-rock {
+  from {
+    transform: rotate(40deg);
+  }
+  to {
+    transform: rotate(-40deg);
+  }
+}
+
+@keyframes holiday-sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+@keyframes holiday-hang {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+/* Little or no margin beside the content here: fewer, smaller pieces kept to the very edge. */
 @media (max-width: 1280px) {
-  .holiday-lights-left,
-  .holiday-lights-right {
+  .holiday-piece:nth-of-type(n + 5),
+  .holiday-sparkle:nth-child(n + 5),
+  .holiday-lantern:nth-child(n + 3) {
     display: none;
+  }
+
+  .holiday-lantern {
+    left: 2px;
+    font-size: 1.1rem;
+  }
+
+  .holiday-lantern:nth-child(2) {
+    right: 2px;
+  }
+
+  .holiday-overlay .holiday-piece {
+    --sway: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .light-swag {
+    height: 20px;
+  }
+
+  .light-swag:nth-child(n + 4) {
+    display: none;
+  }
+
+  .bulb {
+    width: 7px;
+    height: 10px;
+    margin-left: -3.5px;
   }
 }
 
@@ -3189,20 +3333,16 @@ html[data-holiday="thanksgiving"] {
   .toolkit-grid {
     grid-template-columns: 1fr;
   }
-
-  .holiday-lights-left,
-  .holiday-lights-right {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bulb,
-  .holiday-particle {
-    animation: none !important;
+  .holiday-lantern {
+    animation: none;
   }
 
-  .holiday-particles {
+  .holiday-piece,
+  .holiday-sparkle {
     display: none;
   }
 }
