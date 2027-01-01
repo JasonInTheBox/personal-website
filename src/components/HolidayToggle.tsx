@@ -9,6 +9,8 @@ type HolidayToggleProps = {
 export function HolidayToggle({ className = "" }: HolidayToggleProps) {
   const { enabled: holidayOn, toggle: toggleHoliday, holiday } = useHolidayMode();
 
+  if (!holiday) return null;
+
   return (
     <button
       type="button"

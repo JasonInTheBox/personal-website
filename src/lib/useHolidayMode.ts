@@ -17,15 +17,15 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot() {
-  return window.localStorage.getItem(STORAGE_KEY) !== "off";
+  return window.localStorage.getItem(STORAGE_KEY) === "on";
 }
 
 function getServerSnapshot() {
-  return true;
+  return false;
 }
 
-function applyHolidayAttribute(enabled: boolean, holidayId: string) {
-  if (enabled) {
+function applyHolidayAttribute(enabled: boolean, holidayId: string | undefined) {
+  if (enabled && holidayId) {
     document.documentElement.setAttribute("data-holiday", holidayId);
   } else {
     document.documentElement.removeAttribute("data-holiday");
@@ -34,18 +34,20 @@ function applyHolidayAttribute(enabled: boolean, holidayId: string) {
 
 export function useHolidayMode() {
   const enabled = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const holiday = getNearestHoliday();
+  // Pages are prerendered, so the date is only read in the browser: a build-time holiday would go stale.
+  const holiday = useSyncExternalStore(subscribe, () => getNearestHoliday(), () => null);
+  const holidayId = holiday?.id;
 
   useEffect(() => {
-    applyHolidayAttribute(enabled, holiday.id);
-  }, [enabled, holiday.id]);
+    applyHolidayAttribute(enabled, holidayId);
+  }, [enabled, holidayId]);
 
   const toggle = useCallback(() => {
     const next = !getSnapshot();
 
     const commit = () => {
       window.localStorage.setItem(STORAGE_KEY, next ? "on" : "off");
-      applyHolidayAttribute(next, holiday.id);
+      applyHolidayAttribute(next, holidayId);
       window.dispatchEvent(new Event(EVENT_NAME));
     };
 
@@ -83,7 +85,7 @@ export function useHolidayMode() {
     } else {
       commit();
     }
-  }, [holiday.id]);
+  }, [holidayId]);
 
   return { enabled, toggle, holiday };
 }

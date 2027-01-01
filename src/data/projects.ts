@@ -269,7 +269,7 @@ export const projects: Project[] = [
         "A Python ingestion pipeline validates 502 passages across all 20 books, pairing the Chinese text with James Legge’s English translation.",
         "The pipeline compiles a 1,006-record search index (~100 KB compressed) that ships with the static site.",
         "Next.js, React, TypeScript, and Tailwind CSS render side-by-side bilingual reading and instant client-side search.",
-        "For the private assistant prototype, FastAPI retrieves relevant passages with a Hugging Face embedding model (BGE-M3), then LangGraph and LangChain pass them to Qwen3 8B running locally in Ollama.",
+        "For the private assistant prototype, FastAPI runs a LangGraph workflow that retrieves relevant passages with a Hugging Face embedding model (BGE-M3) and BM25 keyword search, then uses LangChain to pass them to Qwen3 8B running locally in Ollama.",
         "GitHub Actions runs validation, tests, and builds on every push.",
       ],
       decisions: [

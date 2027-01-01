@@ -123,10 +123,9 @@ function LeagueCompDiagram() {
       className="arch-diagram-svg"
       viewBox="0 0 860 276"
       role="img"
-      aria-label="LeagueComp architecture: Local League Client streams WebSocket lobby events to Node.js bridge, enriched by Data Dragon and OP.GG MCP, scored by the recommendation engine, and rendered in Electron/React with automated spell and item setup."
+      aria-label="LeagueComp architecture: a Node.js backend in Electron exchanges live lobby events and authenticated requests with the local League Client, and loads Data Dragon and OP.GG MCP data. It feeds the scoring engine, which sends ranked picks to the Electron and React UI. Client setup sends summoner spells and item sets back through the Node.js backend to the League Client."
     >
       <ArrowDefs />
-      {/* Left: Local Game Client */}
       <NodeBox
         x={18}
         y={28}
@@ -136,29 +135,25 @@ function LeagueCompDiagram() {
         title="League Client (LCU)"
         sub="Auth REST + WebSocket"
       />
-      {/* Bottom Left: External Enrichment */}
       <NodeBox
         x={18}
         y={166}
         w={176}
         h={78}
         kicker="Data Enrichment"
-        title="Data Dragon & OP.GG"
-        sub="MCP meta & matchup stats"
+        title="Data Dragon &amp; OP.GG"
+        sub="MCP meta &amp; matchup stats"
       />
-
-      {/* Middle: Node Bridge */}
+      {/* Electron main process plus its local Express service */}
       <NodeBox
         x={256}
-        y={28}
+        y={96}
         w={172}
-        h={78}
-        kicker="Runtime Bridge"
-        title="Node.js / Express"
-        sub="Live lobby event sync"
+        h={84}
+        kicker="Node.js Backend"
+        title="Electron + Express"
+        sub="Lobby sync · Game data"
       />
-
-      {/* Middle-Right: Scoring Engine */}
       <NodeBox
         x={490}
         y={96}
@@ -169,8 +164,6 @@ function LeagueCompDiagram() {
         sub="Meta · Matchups · Mastery"
         accent
       />
-
-      {/* Far Right: Electron UI */}
       <NodeBox
         x={702}
         y={28}
@@ -180,7 +173,6 @@ function LeagueCompDiagram() {
         title="Electron + React"
         sub="Ranked picks (~3 s)"
       />
-      {/* Far Right Bottom: Auto Setup */}
       <NodeBox
         x={702}
         y={166}
@@ -188,68 +180,62 @@ function LeagueCompDiagram() {
         h={78}
         kicker="Automation"
         title="Client Setup"
-        sub="Spells & items (~20 s)"
+        sub="Saves ~20 s / game"
       />
-
-      {/* LCU -> Node */}
+      {/* LCU <-> Node */}
       <path
-        d="M 194 67 L 254 67"
+        d="M 196 67 L 225 67 L 225 124 L 254 124"
         stroke="var(--accent)"
         strokeWidth="1.6"
         fill="none"
+        markerStart="url(#arch-arrow)"
         markerEnd="url(#arch-arrow)"
       />
-      <EdgeLabel x={224} y={58} text="WS < 2 s" />
-
-      {/* Node -> Scoring */}
+      <EdgeLabel x={225} y={56} text="WS < 2 s" />
+      {/* External data -> Node */}
       <path
-        d="M 428 67 L 458 67 L 458 124 L 488 124"
-        stroke="var(--accent)"
-        strokeWidth="1.6"
-        fill="none"
-        markerEnd="url(#arch-arrow)"
-      />
-      <EdgeLabel x={460} y={56} text="Draft state" />
-
-      {/* External Data -> Scoring */}
-      <path
-        d="M 194 205 L 458 205 L 458 152 L 488 152"
+        d="M 194 205 L 225 205 L 225 152 L 254 152"
         stroke="var(--muted)"
         strokeWidth="1.4"
         strokeDasharray="4 4"
         fill="none"
         markerEnd="url(#arch-arrow-muted)"
       />
-      <EdgeLabel x={326} y={196} text="Champion & matchup context" />
-
-      {/* Scoring -> Electron UI */}
+      {/* Node -> Scoring */}
       <path
-        d="M 672 122 L 686 122 L 686 67 L 700 67"
+        d="M 428 138 L 488 138"
         stroke="var(--accent)"
         strokeWidth="1.6"
         fill="none"
         markerEnd="url(#arch-arrow)"
       />
-
-      {/* Scoring -> Auto Setup */}
+      <EdgeLabel x={459} y={128} text="Draft" />
+      {/* Scoring -> UI */}
       <path
-        d="M 672 154 L 686 154 L 686 205 L 700 205"
+        d="M 672 138 L 686 138 L 686 67 L 700 67"
         stroke="var(--accent)"
         strokeWidth="1.6"
         fill="none"
         markerEnd="url(#arch-arrow)"
       />
-
-      {/* Auto Setup feedback to LCU */}
+      {/* UI -> Client Setup */}
       <path
-        d="M 772 244 L 772 262 L 106 262 L 106 108"
+        d="M 772 106 L 772 164"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+        fill="none"
+        markerEnd="url(#arch-arrow)"
+      />
+      {/* Client Setup -> Node, which writes to the LCU */}
+      <path
+        d="M 772 244 L 772 262 L 342 262 L 342 182"
         stroke="var(--muted)"
-        strokeWidth="1.2"
+        strokeWidth="1.4"
         strokeDasharray="4 4"
         fill="none"
         markerEnd="url(#arch-arrow-muted)"
       />
-      <EdgeLabel x={440} y={256} text="Authenticated LCU write-back (summoner spells & item sets)" />
+      <EdgeLabel x={557} y={255} text="Spells &amp; item sets, written back via LCU" />
     </svg>
   );
 }
@@ -260,10 +246,9 @@ function PlanetStoryDiagram() {
       className="arch-diagram-svg"
       viewBox="0 0 860 276"
       role="img"
-      aria-label="Planet Story Explorer architecture: React Map and Chat UI communicates with FastAPI on Railway, routing semantic search to Supabase pgvector in under 1 second and conversational queries through Gemini API and an 18-tool FastMCP server."
+      aria-label="Planet Story Explorer architecture: the React map and chat UI calls FastAPI on Railway. FastAPI sends semantic search to Supabase pgvector, answering in under 1 second, and sends chat requests to an 18-tool FastMCP server, which queries the database and calls the Gemini API."
     >
       <ArrowDefs />
-      {/* Left: React UI */}
       <NodeBox
         x={18}
         y={96}
@@ -273,8 +258,6 @@ function PlanetStoryDiagram() {
         title="React + TypeScript"
         sub="Map · Filters · Chat UI"
       />
-
-      {/* Center: FastAPI */}
       <NodeBox
         x={262}
         y={96}
@@ -282,11 +265,9 @@ function PlanetStoryDiagram() {
         h={84}
         kicker="API Layer · Railway"
         title="FastAPI Backend"
-        sub="Query & chat routing"
+        sub="Query &amp; chat routing"
         accent
       />
-
-      {/* Top Right: Supabase pgvector */}
       <NodeBox
         x={510}
         y={26}
@@ -296,41 +277,35 @@ function PlanetStoryDiagram() {
         title="PostgreSQL + Supabase pgvector"
         sub="35,000+ stories · embeddings · geo/date indexes"
       />
-
-      {/* Bottom Middle-Right: Gemini */}
       <NodeBox
         x={510}
         y={166}
         w={150}
-        h={82}
-        kicker="LLM Orchestration"
-        title="Gemini API"
-        sub="Tool calling & Q&A"
-      />
-
-      {/* Bottom Far-Right: FastMCP */}
-      <NodeBox
-        x={694}
-        y={166}
-        w={146}
         h={82}
         kicker="Grounded Tools"
         title="FastMCP Server"
         sub="18 typed tools"
         accent
       />
-
+      <NodeBox
+        x={694}
+        y={166}
+        w={146}
+        h={82}
+        kicker="LLM"
+        title="Gemini API"
+        sub="Intent &amp; replies"
+      />
       {/* React <-> FastAPI */}
       <path
-        d="M 196 138 L 260 138"
+        d="M 198 138 L 260 138"
         stroke="var(--accent)"
         strokeWidth="1.6"
         fill="none"
         markerStart="url(#arch-arrow)"
         markerEnd="url(#arch-arrow)"
       />
-      <EdgeLabel x={228} y={128} text="REST" />
-
+      <EdgeLabel x={229} y={128} text="REST" />
       {/* FastAPI -> pgvector */}
       <path
         d="M 432 120 L 470 120 L 470 67 L 508 67"
@@ -339,9 +314,8 @@ function PlanetStoryDiagram() {
         fill="none"
         markerEnd="url(#arch-arrow)"
       />
-      <EdgeLabel x={470} y={56} text="Search < 1 s" />
-
-      {/* FastAPI -> Gemini */}
+      <EdgeLabel x={462} y={56} text="Search < 1 s" />
+      {/* FastAPI -> FastMCP */}
       <path
         d="M 432 156 L 470 156 L 470 207 L 508 207"
         stroke="var(--accent)"
@@ -349,28 +323,26 @@ function PlanetStoryDiagram() {
         fill="none"
         markerEnd="url(#arch-arrow)"
       />
-      <EdgeLabel x={468} y={224} text="Chat query" />
-
-      {/* Gemini <-> FastMCP */}
+      <EdgeLabel x={462} y={224} text="Chat query" />
+      {/* FastMCP <-> Gemini */}
       <path
-        d="M 660 207 L 692 207"
+        d="M 662 207 L 692 207"
         stroke="var(--accent)"
         strokeWidth="1.6"
         fill="none"
         markerStart="url(#arch-arrow)"
         markerEnd="url(#arch-arrow)"
       />
-
       {/* FastMCP -> Postgres */}
       <path
-        d="M 767 166 L 767 110"
+        d="M 585 166 L 585 110"
         stroke="var(--muted)"
         strokeWidth="1.4"
         strokeDasharray="4 4"
         fill="none"
         markerEnd="url(#arch-arrow-muted)"
       />
-      <EdgeLabel x={754} y={142} text="Geo / date / image SQL" anchor="end" />
+      <EdgeLabel x={597} y={142} text="Geo / date / image queries" anchor="start" />
     </svg>
   );
 }
@@ -381,7 +353,7 @@ function DireConnectDiagram() {
       className="arch-diagram-svg"
       viewBox="0 0 860 286"
       role="img"
-      aria-label="DireConnect architecture: two Next.js apps on Vercel, a business console and a customer portal, talk to an Express REST API on Render with Zod validation, persisting data in Supabase PostgreSQL via Prisma and queueing sends in Redis/BullMQ for a background worker on Render, verified by GitHub Actions with 430 Vitest and 190 Playwright tests."
+      aria-label="DireConnect architecture: two Next.js apps on Vercel, a business console and a customer portal, talk to an Express REST API on Render with Zod validation, persisting data in Supabase PostgreSQL via Prisma and queueing sends in Redis/BullMQ for a background worker on Render that delivers through Resend, verified by GitHub Actions with 430 Vitest and 190 Playwright tests."
     >
       <ArrowDefs />
       {/* Left: Next.js */}
@@ -438,7 +410,7 @@ function DireConnectDiagram() {
         h={78}
         kicker="Render"
         title="Send Worker"
-        sub="Retries & delivery logs"
+        sub="Delivers via Resend"
       />
 
       {/* CI/CD Strip at Bottom */}
@@ -530,9 +502,9 @@ function MushroomZiDiagram() {
   return (
     <svg
       className="arch-diagram-svg"
-      viewBox="0 0 860 380"
+      viewBox="0 0 860 400"
       role="img"
-      aria-label="Mushroom Zi architecture: Offline Python validation and indexing pipeline processes 502 bilingual passages into a 1,006-record static search index, about 100 KB compressed, shipped to the Next.js browser reader for private on-device search, checked against a fixed set of ten bilingual queries. Separately, a private assistant prototype uses FastAPI, BGE-M3 retrieval, LangGraph and LangChain, and Qwen3 8B served locally by Ollama."
+      aria-label="Mushroom Zi architecture: Offline Python validation and indexing pipeline processes 502 bilingual passages into a 1,006-record static search index, about 100 KB compressed, shipped to the Next.js browser reader for private on-device search, checked against a fixed set of ten bilingual queries. Separately, a private assistant prototype uses FastAPI to run a LangGraph workflow that retrieves passages with BGE-M3 and BM25, then calls Qwen3 8B served locally by Ollama."
     >
       <ArrowDefs />
       {/* Build-time Pipeline */}
@@ -660,7 +632,6 @@ function MushroomZiDiagram() {
         fill="none"
         markerEnd="url(#arch-arrow)"
       />
-      <EdgeLabel x={664} y={74} text="0 ms" />
 
       {/* Dashed link from Validator to Eval */}
       <path
@@ -688,18 +659,18 @@ function MushroomZiDiagram() {
         y={278}
         w={186}
         h={84}
-        kicker="Retrieval"
-        title="BGE-M3 Embeddings"
-        sub="Hugging Face model"
+        kicker="Workflow"
+        title="LangGraph"
+        sub="LangChain model calls"
       />
       <NodeBox
         x={492}
         y={278}
         w={154}
         h={84}
-        kicker="Workflow"
-        title="LangGraph"
-        sub="LangChain model calls"
+        kicker="Retrieval"
+        title="BGE-M3 + BM25"
+        sub="Hybrid search"
       />
       <NodeBox
         x={684}
@@ -718,20 +689,24 @@ function MushroomZiDiagram() {
         fill="none"
         markerEnd="url(#arch-arrow)"
       />
+      {/* LangGraph retrieves passages first, then calls the model with them */}
       <path
-        d="M 442 320 L 490 320"
+        d="M 444 320 L 490 320"
         stroke="var(--accent)"
         strokeWidth="1.6"
         fill="none"
+        markerStart="url(#arch-arrow)"
         markerEnd="url(#arch-arrow)"
       />
       <path
-        d="M 646 320 L 682 320"
+        d="M 349 364 L 349 384 L 763 384 L 763 364"
         stroke="var(--accent)"
         strokeWidth="1.6"
         fill="none"
+        markerStart="url(#arch-arrow)"
         markerEnd="url(#arch-arrow)"
       />
+      <EdgeLabel x={556} y={378} text="Generate &amp; check" />
     </svg>
   );
 }
@@ -742,107 +717,96 @@ function SkillScanDiagram() {
       className="arch-diagram-svg"
       viewBox="0 0 860 246"
       role="img"
-      aria-label="SkillScan architecture: React Native Expo mobile app authenticates with Firebase and sends résumé requests to a Python Flask API, which orchestrates Gemini AI scoring and persists feedback and role matches."
+      aria-label="SkillScan architecture: the React Native and Expo app signs in and stores scan history with Firebase, and calls a Python Flask API. Flask gets résumé analysis from Gemini and job listings from Adzuna, then returns scores and matches to the app."
     >
       <ArrowDefs />
       <NodeBox
         x={18}
         y={82}
-        w={184}
+        w={200}
         h={84}
         kicker="Mobile Client"
         title="React Native + Expo"
         sub="Scan · Scores · Matches"
       />
       <NodeBox
-        x={268}
+        x={320}
         y={22}
-        w={176}
+        w={210}
         h={78}
-        kicker="Cloud Auth & DB"
+        kicker="Cloud Auth &amp; DB"
         title="Firebase"
-        sub="Auth & scan history"
+        sub="Auth &amp; scan history"
       />
       <NodeBox
-        x={268}
+        x={320}
         y={144}
-        w={176}
+        w={210}
         h={78}
         kicker="Backend Service"
         title="Python Flask API"
-        sub="Parsing & orchestration"
+        sub="Parsing &amp; orchestration"
         accent
       />
       <NodeBox
-        x={516}
-        y={144}
-        w={154}
+        x={640}
+        y={50}
+        w={202}
         h={78}
         kicker="AI Evaluation"
         title="Gemini API"
-        sub="ATS & gap analysis"
+        sub="ATS &amp; gap analysis"
         accent
       />
       <NodeBox
-        x={702}
-        y={82}
-        w={140}
-        h={84}
-        kicker="Structured Output"
-        title="Actionable UI"
-        sub="Score + job matches"
+        x={640}
+        y={144}
+        w={202}
+        h={78}
+        kicker="Job Listings"
+        title="Adzuna API"
+        sub="Role matches"
       />
-
-      {/* Mobile -> Firebase */}
+      {/* Mobile <-> Firebase */}
       <path
-        d="M 202 104 L 234 104 L 234 61 L 266 61"
-        stroke="var(--muted)"
-        strokeWidth="1.5"
-        fill="none"
-        markerEnd="url(#arch-arrow-muted)"
-      />
-      <EdgeLabel x={236} y={50} text="Auth" />
-
-      {/* Mobile -> Flask */}
-      <path
-        d="M 202 142 L 234 142 L 234 183 L 266 183"
-        stroke="var(--accent)"
-        strokeWidth="1.6"
-        fill="none"
-        markerEnd="url(#arch-arrow)"
-      />
-      <EdgeLabel x={232} y={199} text="REST" />
-
-      {/* Flask -> Gemini */}
-      <path
-        d="M 444 183 L 514 183"
+        d="M 220 104 L 269 104 L 269 61 L 318 61"
         stroke="var(--accent)"
         strokeWidth="1.6"
         fill="none"
         markerStart="url(#arch-arrow)"
         markerEnd="url(#arch-arrow)"
       />
-      <EdgeLabel x={479} y={174} text="Prompts" />
-
-      {/* Gemini -> Output */}
+      <EdgeLabel x={269} y={50} text="Auth + history" />
+      {/* Mobile <-> Flask */}
       <path
-        d="M 670 183 L 686 183 L 686 124 L 700 124"
+        d="M 220 142 L 269 142 L 269 183 L 318 183"
         stroke="var(--accent)"
         strokeWidth="1.6"
         fill="none"
+        markerStart="url(#arch-arrow)"
         markerEnd="url(#arch-arrow)"
       />
-
-      {/* Firebase -> Output */}
+      <EdgeLabel x={269} y={199} text="REST" />
+      {/* Flask <-> Gemini */}
       <path
-        d="M 444 61 L 686 61 L 686 108 L 700 108"
-        stroke="var(--muted)"
-        strokeWidth="1.3"
-        strokeDasharray="4 4"
+        d="M 532 170 L 585 170 L 585 89 L 638 89"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
         fill="none"
-        markerEnd="url(#arch-arrow-muted)"
+        markerStart="url(#arch-arrow)"
+        markerEnd="url(#arch-arrow)"
       />
-      <EdgeLabel x={568} y={52} text="Saved scan history" />
+      <EdgeLabel x={585} y={78} text="Prompts" />
+      {/* Flask <-> Adzuna */}
+      <path
+        d="M 532 196 L 638 196"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+        fill="none"
+        markerStart="url(#arch-arrow)"
+        markerEnd="url(#arch-arrow)"
+      />
+      <EdgeLabel x={585} y={212} text="Job search" />
     </svg>
   );
 }

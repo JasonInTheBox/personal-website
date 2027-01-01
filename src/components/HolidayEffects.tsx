@@ -9,7 +9,7 @@ const SIDE_BULBS = 10;
 export function HolidayEffects() {
   const { enabled, holiday } = useHolidayMode();
 
-  if (!enabled) return null;
+  if (!enabled || !holiday) return null;
 
   return (
     <div className={`holiday-overlay holiday-overlay-${holiday.id}`} aria-hidden="true">
