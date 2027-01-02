@@ -3348,19 +3348,23 @@ html[data-holiday="autumn"] {
 }
 
 
-/* Radial center-out theme transition via View Transitions API */
+/* Theme change: the new page fades in over the old one from top to bottom, so only themed colours seem to change. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-::view-transition-old(root) {
-  z-index: 1;
+/* The mask is 2.5 screens tall: one solid, half a screen of soft edge, then one clear. Sliding it up reveals the page. */
+::view-transition-new(root) {
+  mask: linear-gradient(#000 40%, transparent 60%) 0 100% / 100% 250% no-repeat;
+  animation: theme-sweep 1.5s ease-in-out both;
 }
 
-::view-transition-new(root) {
-  z-index: 9999;
+@keyframes theme-sweep {
+  to {
+    mask-position: 0 0;
+  }
 }
 
 

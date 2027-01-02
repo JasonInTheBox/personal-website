@@ -52,36 +52,10 @@ export function useHolidayMode() {
     };
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const startViewTransition = (
-      document as Document & {
-        startViewTransition?: (callback: () => void) => { ready: Promise<void> };
-      }
-    ).startViewTransition;
 
-    if (startViewTransition && !prefersReducedMotion) {
-      const transition = startViewTransition.call(document, () => {
-        flushSync(commit);
-      });
-
-      transition.ready.then(() => {
-        const cx = window.innerWidth / 2;
-        const cy = window.innerHeight / 2;
-        const endRadius = Math.hypot(cx, cy);
-
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(4px at ${cx}px ${cy}px)`,
-              `circle(${endRadius}px at ${cx}px ${cy}px)`,
-            ],
-          },
-          {
-            duration: 1500,
-            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          }
-        );
-      });
+    if ("startViewTransition" in document && !prefersReducedMotion) {
+      // globals.css animates the change from top to bottom.
+      document.startViewTransition(() => flushSync(commit));
     } else {
       commit();
     }
