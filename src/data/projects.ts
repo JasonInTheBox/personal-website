@@ -204,10 +204,10 @@ export const projects: Project[] = [
         },
         {
           label: "How it developed",
-          title: "My part: the chatbot and search",
+          title: "My part: the frontend, chatbot and search",
           steps: [
-            "Prototype a **chatbot**",
-            "Connect it to the story database through **MCP tools**",
+            "Design the **React frontend**",
+            "Prototype a **chatbot** and connect it to the stories through **MCP tools**",
             "Combine embeddings, cosine similarity and keywords into **hybrid search**",
             "Carry context into **follow-up questions**",
             "Add **image search**",
