@@ -49,6 +49,7 @@ const projectOrder = [
   "direconnect",
   "planet-story-explorer",
   "leaguecomp",
+  "jobfit",
   "mushroom-zi",
   "skillscan",
 ];
@@ -376,6 +377,115 @@ export const projects: Project[] = [
           title: "Heavy automated test coverage before real-world pilot",
           detail:
             "Investing early in unit and E2E tests caught auth, consent-toggle, and delivery edge cases before sending 200 real emails for a local business.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "jobfit",
+    title: "JobFit",
+    eyebrow: "Chrome extension for job seekers · Solo build",
+    description:
+      "A free, open-source Chrome extension that compares your résumé with a job posting, shows the evidence behind every match, and helps fill in the application. Your data stays encrypted on your own computer.",
+    built:
+      "Built a Chrome extension that reads a job posting, separates its real requirements from filler, and checks each one against the user’s résumé and full profile. It reads postings from 18 job platforms and recognizes 56 kinds of form field, and nothing is filled in until the user approves it. Matching works offline; users who want a deeper comparison can connect an AI model with their own API key or run one locally.",
+    ownership:
+      "Solo developer, AI-assisted — I made the product and design decisions and used AI coding tools to help build it.",
+    technologies: [
+      "TypeScript",
+      "React",
+      "Chrome Extension (MV3)",
+      "WXT",
+      "Tailwind CSS",
+      "Zod",
+      "IndexedDB",
+      "Web Crypto",
+      "Vitest",
+      "Playwright",
+    ],
+    highlights: ["v0.1.0 on GitHub", "18 job platforms", "Works offline"],
+    metrics: [
+      { value: "18", label: "Job platforms supported" },
+      { value: "56", label: "Form field types recognized" },
+      { value: "163", label: "Automated tests" },
+    ],
+    github: "https://github.com/JasonInTheBox/JobFit",
+    image: "/projects/jobfit.png",
+    dates: "December 2026 – Present",
+    status: "In progress",
+    details: {
+      roadmap: [
+        {
+          label: "Why I started",
+          title: "My own job search",
+          text: "I kept **switching back and forth** between postings and my résumé, trying to work out whether a job fit me. The tools I tried **didn’t explain their scores** or misread complicated job descriptions.",
+        },
+        {
+          label: "The problem",
+          title: "Scores you can’t trust",
+          text: "I tried résumé checkers and job sites that rated me against postings. They often suggested the **wrong jobs**, such as roles asking for **five years of experience** I don’t have, and rarely showed **why**.",
+        },
+        {
+          label: "How it developed",
+          title: "From reading a posting to filling the form",
+          steps: [
+            "Read the **job posting** on the page",
+            "Match it to a résumé and show the **evidence**",
+            "Keep everything in an **encrypted vault** on the computer",
+            "Fill in forms only after the user **approves**",
+            "Add **optional AI** through the user’s own key",
+            "Separate **real requirements** from filler",
+          ],
+        },
+        {
+          label: "Struggles & lessons",
+          title: "What I struggled with, fixed and learned",
+          struggles: [
+            {
+              struggled: "Job posts **mix real requirements with everything else**, such as “team player” or future duties, and that skewed the score.",
+              fixed: "Those lines are now **set apart and left out of the score**, but still shown.",
+              learned: "A good score starts with **reading the posting correctly**.",
+            },
+            {
+              struggled: "One match percentage hid the difference between **“I can’t do this”** and **“my résumé doesn’t show it”**.",
+              fixed: "Split it into **three scores**: résumé, full background and job preferences.",
+              learned: "A number only helps if it tells you **what to do next**.",
+            },
+          ],
+        },
+        {
+          label: "Where it is now",
+          title: "In use and being tested by friends",
+          text: "I use it in **my own job search**, and a few friends are testing it. They found **skills it missed**, and in some of those cases the optional AI was better at spotting similar experience. Version 0.1.0 is **on GitHub**.",
+        },
+        {
+          label: "What’s next",
+          title: "The Chrome Web Store, then more people",
+          text: "Next is releasing it on the **Chrome Web Store** and sharing it with **people I know**. It’s meant for **everyone** looking for work, not only engineers.",
+        },
+      ],
+      architecture: [
+        "A small script is added to the page only when the user asks. It reads the posting or form and later fills in the approved fields.",
+        "A background worker checks every message between the page and the extension, and makes any AI requests.",
+        "The React side panel shows the scores and evidence, and previews every field before it’s filled in.",
+        "The fit engine is plain TypeScript. It combines skill rules, BM25 keyword search and small on-device embeddings, so the same inputs always give the same score.",
+        "Résumés and profiles are encrypted with AES-256 and stored in the browser’s IndexedDB. There’s no account or JobFit server.",
+      ],
+      decisions: [
+        {
+          title: "Local and encrypted, with no account",
+          detail:
+            "Résumés hold sensitive details, so they stay in an encrypted vault on the user’s computer. The tradeoff is that a forgotten passphrase can’t be recovered.",
+        },
+        {
+          title: "Three scores instead of one",
+          detail:
+            "Résumé fit, candidate fit and preference fit answer different questions. Work eligibility, such as visa sponsorship, is checked separately so it never hides inside a percentage.",
+        },
+        {
+          title: "AI is optional and checked",
+          detail:
+            "The extension works without AI. When a user connects their own model, its claims must point to real résumé evidence, and it can’t change matches already proven or the eligibility checks.",
         },
       ],
     },

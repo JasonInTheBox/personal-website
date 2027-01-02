@@ -5,7 +5,7 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Projects | Junjie Liu",
   description:
-    "Explore my software engineering projects across desktop, full-stack web, AI-assisted discovery, data systems, and mobile applications.",
+    "Explore my software engineering projects across desktop, browser, full-stack web, AI-assisted discovery, data systems, and mobile applications.",
 };
 
 export default function ProjectsPage() {
@@ -15,7 +15,7 @@ export default function ProjectsPage() {
         <h1>Projects</h1>
         <div>
           <p>
-            Desktop clients, campaign workflows, geospatial search, mobile AI, and a
+            Desktop clients, a Chrome extension, campaign workflows, geospatial search, mobile AI, and a
             bilingual Analects learning app in progress—each shaped by the connections
             between its interface, API, and data layer.
           </p>

@@ -711,6 +711,137 @@ function MushroomZiDiagram() {
   );
 }
 
+function JobFitDiagram() {
+  return (
+    <svg
+      className="arch-diagram-svg"
+      viewBox="0 0 860 290"
+      role="img"
+      aria-label="JobFit architecture: a script added on request reads the job page and fills approved fields. It exchanges checked messages with a background worker, which connects to the React side panel. The side panel runs the fit engine and reads and saves data in an encrypted vault. The background worker can also call an optional AI model chosen by the user."
+    >
+      <ArrowDefs />
+      <NodeBox
+        x={18}
+        y={32}
+        w={170}
+        h={84}
+        kicker="Website"
+        title="Job page"
+        sub="Posting or form"
+      />
+      <NodeBox
+        x={236}
+        y={32}
+        w={170}
+        h={84}
+        kicker="On request"
+        title="Page script"
+        sub="Reads · fills"
+      />
+      <NodeBox
+        x={454}
+        y={32}
+        w={170}
+        h={84}
+        kicker="Extension"
+        title="Background worker"
+        sub="Checks messages"
+      />
+      <NodeBox
+        x={672}
+        y={32}
+        w={170}
+        h={84}
+        kicker="Interface"
+        title="React side panel"
+        sub="Scores · previews"
+        accent
+      />
+      <NodeBox
+        x={236}
+        y={182}
+        w={170}
+        h={84}
+        kicker="Optional AI"
+        title="User’s own model"
+        sub="API key or local"
+      />
+      <NodeBox
+        x={454}
+        y={182}
+        w={170}
+        h={84}
+        kicker="On this computer"
+        title="Encrypted vault"
+        sub="AES-256 · IndexedDB"
+      />
+      <NodeBox
+        x={672}
+        y={182}
+        w={170}
+        h={84}
+        kicker="Matching"
+        title="Fit engine"
+        sub="Rules · BM25 · vectors"
+        accent
+      />
+      <path
+        d="M 190 74 L 234 74"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+        fill="none"
+        markerStart="url(#arch-arrow)"
+        markerEnd="url(#arch-arrow)"
+      />
+      <path
+        d="M 408 74 L 452 74"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+        fill="none"
+        markerStart="url(#arch-arrow)"
+        markerEnd="url(#arch-arrow)"
+      />
+      <path
+        d="M 626 74 L 670 74"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+        fill="none"
+        markerStart="url(#arch-arrow)"
+        markerEnd="url(#arch-arrow)"
+      />
+      <path
+        d="M 776 118 L 776 180"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+        fill="none"
+        markerStart="url(#arch-arrow)"
+        markerEnd="url(#arch-arrow)"
+      />
+      {/* Side panel <-> vault */}
+      <path
+        d="M 712 118 L 712 149 L 560 149 L 560 180"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+        fill="none"
+        markerStart="url(#arch-arrow)"
+        markerEnd="url(#arch-arrow)"
+      />
+      <EdgeLabel x={636} y={142} text="Profile" />
+      {/* Background worker <-> optional AI */}
+      <path
+        d="M 500 118 L 500 149 L 321 149 L 321 180"
+        stroke="var(--muted)"
+        strokeWidth="1.3"
+        strokeDasharray="4 4"
+        fill="none"
+        markerStart="url(#arch-arrow-muted)"
+        markerEnd="url(#arch-arrow-muted)"
+      />
+      <EdgeLabel x={410} y={142} text="Only if enabled" />
+    </svg>
+  );
+}
+
 function SkillScanDiagram() {
   return (
     <svg
@@ -827,6 +958,10 @@ export function ProjectArchitectureDiagram({ slug }: ProjectArchitectureDiagramP
     case "direconnect":
       diagram = <DireConnectDiagram />;
       caption = "Decoupled campaign architecture separating synchronous REST validation from Redis/BullMQ background email workers.";
+      break;
+    case "jobfit":
+      diagram = <JobFitDiagram />;
+      caption = "Matching and storage stay on the user’s computer. Personal data leaves it only when the user fills in a form or turns on a cloud AI model.";
       break;
     case "mushroom-zi":
       diagram = <MushroomZiDiagram />;
