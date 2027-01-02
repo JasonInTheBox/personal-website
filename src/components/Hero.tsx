@@ -7,19 +7,14 @@ const coreStack = ["TypeScript", "React", "Next.js", "Node.js", "Python", "FastA
 
 const snapshotItems = [
   {
-    label: "Target Roles",
-    value: "Full-Stack SWE · Applied AI Engineer",
-    detail: "Web, desktop, and AI features, from the interface to the database",
-  },
-  {
     label: "Selected Proof",
     value: "AI search across 35,000+ satellite stories",
-    detail: "Built with Planet Labs, alongside an email platform piloted by a local business and a desktop app in private beta",
+    detail: "Built with Planet Labs as my industry capstone",
   },
   {
     label: "Education",
     value: "UIUC MCS ('28) · UCSB B.S. CS ('26)",
-    detail: "Pursuing a part-time online Master's while building and shipping my own projects",
+    detail: "Master's is part-time and online",
   },
   {
     label: "Location & Status",

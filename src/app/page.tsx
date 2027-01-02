@@ -1,5 +1,5 @@
 import { ContactCTA } from "@/components/ContactCTA";
-import { ExperienceBand } from "@/components/ExperienceBand";
+import { EducationBand, ExperienceBand } from "@/components/ExperienceBand";
 import { FeaturedProjects } from "@/components/FeaturedProjects";
 import { Hero } from "@/components/Hero";
 import { TechnicalToolkit } from "@/components/TechnicalToolkit";
@@ -10,6 +10,7 @@ export default function Home() {
       <Hero />
       <ExperienceBand />
       <FeaturedProjects />
+      <EducationBand />
       <TechnicalToolkit />
       <ContactCTA />
     </main>

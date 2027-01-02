@@ -27,18 +27,22 @@ const qualities = [
   },
 ];
 
-const currentFocusDetails = [
+const aiViews = [
   {
-    title: "From applied AI systems to ML modeling",
-    text: "Building on my project work with pgvector retrieval, FastMCP tool servers, and Python indexing pipelines, I’m deepening my foundations in model training and evaluation through UIUC’s MCS program.",
+    title: "A tool I use, but don’t fully rely on",
+    text: "For coding, I use Claude Code, Codex, and Gemini through Antigravity. I read the major blocks of code, check the tests, and see it running before I trust it. I always do the review myself.",
   },
   {
-    title: "Hands-on with PyTorch",
-    text: "Working directly with PyTorch and modern evaluation harnesses to better understand representation learning, ranking models, and latency/quality tradeoffs.",
+    title: "What it tends to miss",
+    text: "AI often codes for the happy path. I’ve had features fail silently until I noticed that the fallbacks and error handling were missing. It handles the task in front of it but rarely thinks beyond that scope. That’s why I treat it as a collaboration: AI helps with the task, and I keep the bigger picture in mind.",
   },
   {
-    title: "Bringing learned ranking into LeagueComp",
-    text: "Exploring how learned matchup and composition models can augment LeagueComp’s heuristic recommendation engine using real game telemetry.",
+    title: "What I’m learning now",
+    text: "Through my UIUC coursework and by building with new tools, I’m learning how to set limits for an LLM so it stays on task, without losing its ability to come up with new ideas.",
+  },
+  {
+    title: "Why I’m optimistic",
+    text: "AI is becoming more general and reaching everyday life, not just tech. I use ChatGPT and Gemini for daily tasks and to help me learn. It has its problems, but I believe the good outweighs the bad.",
   },
 ];
 
@@ -55,20 +59,9 @@ const personalDetails = [
     title: "Favorite food",
     text: "Chinese food, especially noodles, dim sum, dumplings, and buns. I will rarely say no to trying a new noodle place.",
   },
-];
-
-const workOutsideTech = [
   {
-    title: "Campus dining",
-    text: "Worked across day-to-day dining hall operations, including cooking, serving, bussing, and helping manage service.",
-  },
-  {
-    title: "Delivery driving",
-    text: "Worked independently as a driver for a delivery company, balancing timing, accuracy, and customer expectations.",
-  },
-  {
-    title: "Front-desk service",
-    text: "Supported customers face-to-face at a small local business and helped keep its everyday front-desk operations moving.",
+    title: "Work outside tech",
+    text: "I’ve worked in a campus dining hall, from cooking to helping manage service, driven for a delivery company, and looked after customers at the front desk of a small local business.",
   },
 ];
 
@@ -137,12 +130,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="page-shell about-detail-section" aria-labelledby="current-focus-title">
+      <section className="page-shell about-detail-section" aria-labelledby="ai-views-title">
         <div className="about-section-heading">
-          <h2 id="current-focus-title">Deepening ML modeling &amp; evaluation</h2>
+          <h2 id="ai-views-title">How I think about AI</h2>
         </div>
         <div className="about-detail-list">
-          {currentFocusDetails.map((detail) => (
+          {aiViews.map((detail) => (
             <article key={detail.title}>
               <div>
                 <h3>{detail.title}</h3>
@@ -155,7 +148,7 @@ export default function AboutPage() {
 
       <section className="page-shell about-detail-section" aria-labelledby="personal-title">
         <div className="about-section-heading">
-          <h2 id="personal-title">Outside of work</h2>
+          <h2 id="personal-title">Outside of software</h2>
         </div>
         <div className="about-detail-list">
           {personalDetails.map((detail) => (
@@ -163,22 +156,6 @@ export default function AboutPage() {
               <div>
                 <h3>{detail.title}</h3>
                 <p>{detail.text}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="page-shell about-detail-section" aria-labelledby="work-title">
-        <div className="about-section-heading">
-          <h2 id="work-title">Work outside tech</h2>
-        </div>
-        <div className="about-detail-list">
-          {workOutsideTech.map((job) => (
-            <article key={job.title}>
-              <div>
-                <h3>{job.title}</h3>
-                <p>{job.text}</p>
               </div>
             </article>
           ))}

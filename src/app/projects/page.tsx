@@ -13,13 +13,11 @@ export default function ProjectsPage() {
     <main id="main-content" className="projects-page">
       <header className="page-shell page-intro">
         <h1>Projects</h1>
-        <div>
-          <p>
-            Desktop clients, a Chrome extension, campaign workflows, geospatial search, mobile AI, and a
-            bilingual Analects learning app in progress—each shaped by the connections
-            between its interface, API, and data layer.
-          </p>
-        </div>
+        <p>
+          Desktop clients, a Chrome extension, campaign workflows, geospatial search, mobile AI, and
+          a bilingual Analects learning app in progress—each shaped by the connections between its
+          interface, API, and data layer.
+        </p>
       </header>
 
       <ol className="page-shell project-list" aria-label="All projects">

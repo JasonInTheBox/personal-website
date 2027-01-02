@@ -76,37 +76,36 @@ export function TechnicalToolkit() {
                 );
               })}
             </ul>
+            {selectedTool && group.items.includes(selectedTool) ? (
+              <div className="toolkit-match-bar" role="status" aria-live="polite">
+                <div className="toolkit-match-copy">
+                  <strong>{selectedTool}</strong>
+                  {matchingProjects.length > 0 ? (
+                    <span>
+                      Used in{" "}
+                      {matchingProjects.map((project, index) => (
+                        <span key={project.slug}>
+                          {index > 0 ? ", " : ""}
+                          <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                        </span>
+                      ))}
+                    </span>
+                  ) : (
+                    <span>Used in coursework, academic projects, or everyday development.</span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  className="toolkit-match-clear"
+                  onClick={() => setSelectedTool(null)}
+                >
+                  Clear
+                </button>
+              </div>
+            ) : null}
           </article>
         ))}
       </div>
-
-      {selectedTool ? (
-        <div className="toolkit-match-bar" role="status" aria-live="polite">
-          <div className="toolkit-match-copy">
-            <strong>{selectedTool}</strong>
-            {matchingProjects.length > 0 ? (
-              <span>
-                Used in{" "}
-                {matchingProjects.map((project, index) => (
-                  <span key={project.slug}>
-                    {index > 0 ? ", " : ""}
-                    <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-                  </span>
-                ))}
-              </span>
-            ) : (
-              <span>Used in coursework, academic projects, or everyday development.</span>
-            )}
-          </div>
-          <button
-            type="button"
-            className="toolkit-match-clear"
-            onClick={() => setSelectedTool(null)}
-          >
-            Clear
-          </button>
-        </div>
-      ) : null}
     </section>
   );
 }

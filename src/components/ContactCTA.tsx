@@ -7,7 +7,7 @@ export function ContactCTA() {
   return (
     <section className="contact-cta" id="contact" aria-labelledby="contact-title">
       <div className="page-shell contact-cta-inner">
-        <h2 id="contact-title">Hiring for Full-Stack or Applied AI?</h2>
+        <h2 id="contact-title">Hiring for Full&#8209;Stack or Applied AI?</h2>
         <p>
           I’m seeking full-time software engineering roles and would be glad to walk
           through a project architecture, discuss an opening, or learn what your team is building.

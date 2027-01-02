@@ -977,6 +977,9 @@ export function ProjectArchitectureDiagram({ slug }: ProjectArchitectureDiagramP
 
   return (
     <figure className="arch-diagram-figure">
+      <p className="arch-diagram-hint" aria-hidden="true">
+        Swipe sideways to see the whole diagram →
+      </p>
       <div className="arch-diagram-frame">{diagram}</div>
       <figcaption>{caption}</figcaption>
     </figure>

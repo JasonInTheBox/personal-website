@@ -15,7 +15,7 @@ export function ResumeActions() {
         <ArrowUpRightIcon />
       </a>
       <button className="resume-print" type="button" onClick={() => window.print()}>
-        <span>Print web résumé</span>
+        <span>Print</span>
         <PrinterIcon />
       </button>
     </>
