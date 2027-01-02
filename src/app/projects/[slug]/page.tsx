@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRightIcon, ArrowUpRightIcon, GitHubIcon } from "@/components/Icons";
 import { ProjectArchitectureDiagram } from "@/components/ProjectArchitectureDiagram";
 import { ProjectMedia } from "@/components/ProjectMedia";
+import { ProjectRoadmap } from "@/components/ProjectRoadmap";
 import { getProject, projects } from "@/data/projects";
 
 type ProjectPageProps = {
@@ -101,14 +102,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </header>
 
       <div className="page-shell case-content">
-        <section className="case-two-col" aria-labelledby="problem-title">
-          <div className="case-section-heading">
-            <p className="section-label">Context</p>
-            <h2 id="problem-title">The problem</h2>
+        <section aria-labelledby="roadmap-title">
+          <div className="case-architecture-header">
+            <p className="section-label">Roadmap</p>
+            <h2 id="roadmap-title">The story so far</h2>
           </div>
-          <div className="case-section-body">
-            <p className="case-lead-copy">{project.details.problem}</p>
-          </div>
+          <ProjectRoadmap key={project.slug} slides={project.details.roadmap} />
         </section>
 
         <section className="case-two-col case-built" aria-labelledby="built-title">

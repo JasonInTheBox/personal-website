@@ -8,6 +8,15 @@ export type ProjectDecision = {
   detail: string;
 };
 
+/** One roadmap slide. Mark **key words** with double asterisks to show them in bold. */
+export type RoadmapSlide = {
+  label: string;
+  title: string;
+  text?: string;
+  steps?: string[];
+  struggles?: { struggled: string; fixed: string; learned: string }[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -29,7 +38,7 @@ export type Project = {
   /** 16:10 screenshot in /public/projects, e.g. "/projects/leaguecomp.png" */
   image?: string;
   details: {
-    problem: string;
+    roadmap: RoadmapSlide[];
     architecture: string[];
     decisions: ProjectDecision[];
   };
@@ -69,8 +78,60 @@ export const projects: Project[] = [
     dates: "August 2026 – Present",
     status: "Private beta",
     details: {
-      problem:
-        "Champion select moves in 30-second turns while matchup data, runes, and team-comp tradeoffs are scattered across browser tabs. LeagueComp pulls live lobby state directly from the local game client and surfaces ranked recommendations before the timer runs out.",
+      roadmap: [
+        {
+          label: "Why I started",
+          title: "I wanted new players to get real help",
+          text:
+            "I’ve played League for a long time and spent years in its forums. Most advice for beginners was **“just play”** or **“watch this video”**, and neither can respond to the game you’re in.",
+        },
+        {
+          label: "The problem",
+          title: "Good help was scattered, static or bundled",
+          text:
+            "There was **no quick, complete guide** for new players. Apps that tried to help often came **bundled with extra software** that slowed the computer down. And a champion select turn lasts only **30 seconds**, too short to search browser tabs.",
+        },
+        {
+          label: "How it developed",
+          title: "From reading the client to a private beta",
+          steps: [
+            "**Connect** to the League client and read the live draft",
+            "Show picks and bans on a **live draft board**",
+            "Add champion stats and **lane matchup guides**",
+            "**Score picks** by meta, matchup, team and player comfort",
+            "Release a **private beta**",
+            "Rework the app from **beta feedback**",
+          ],
+        },
+        {
+          label: "Struggles & lessons",
+          title: "What I struggled with, fixed and learned",
+          struggles: [
+            {
+              struggled: "Beta testers liked how quick it was, but **found the UI hard to use**.",
+              fixed: "Tidied the draft screens and added **one button** that applies runes, spells and items. I’m still improving it.",
+              learned: "**Fast isn’t the same as easy**, especially for new players.",
+            },
+            {
+              struggled: "Automatic setup reacted to champions the player was **only hovering over**.",
+              fixed: "It now **waits for the real lock-in**, and runes, spells and items can each be undone.",
+              learned: "Automation should act on a **decision**, not a guess.",
+            },
+          ],
+        },
+        {
+          label: "Where it is now",
+          title: "In private beta, waiting on Riot",
+          text:
+            "**5–10 people** use it, with **100+ games** tracked. The public release is **waiting for Riot’s approval** while I keep improving the UI.",
+        },
+        {
+          label: "What’s next",
+          title: "More players, better feedback",
+          text:
+            "Once it’s approved, I plan to **advertise it**, bring in **more testers** and use what they tell me to improve the experience for new players.",
+        },
+      ],
       architecture: [
         "Electron and React provide the desktop shell and real-time draft UI.",
         "A Node.js bridge authenticates with the local League Client API (LCU) and subscribes to WebSocket lobby events.",
@@ -128,8 +189,54 @@ export const projects: Project[] = [
     dates: "September 2025 – March 2026",
     status: "Completed",
     details: {
-      problem:
-        "Planet Labs' 35,000+ public Earth-observation stories were labeled with raw internal codes, making them nearly impossible to browse by topic or region. Our team rebuilt the experience around map exploration, structured filters, semantic search, and a grounded AI assistant.",
+      roadmap: [
+        {
+          label: "Why we chose it",
+          title: "A chance to make discovery easy",
+          text:
+            "My group liked the idea and could see what we wanted to build. For me, it was a chance to help people **find and explore what they want**. I think **convenience** is the key to good technology.",
+        },
+        {
+          label: "The problem",
+          title: "35,000 stories, hard to find",
+          text:
+            "Planet Labs’ **35,000+ public satellite stories** were labeled with **raw internal codes**, which made them nearly impossible to browse by topic or region.",
+        },
+        {
+          label: "How it developed",
+          title: "My part: the chatbot and search",
+          steps: [
+            "Prototype a **chatbot**",
+            "Connect it to the story database through **MCP tools**",
+            "Combine embeddings, cosine similarity and keywords into **hybrid search**",
+            "Carry context into **follow-up questions**",
+            "Add **image search**",
+            "Deploy the **MCP server** as its own service",
+          ],
+        },
+        {
+          label: "Struggles & lessons",
+          title: "What I struggled with, fixed and learned",
+          struggles: [
+            {
+              struggled: "Getting the chatbot to work: turning **everyday language** into the right search through the Gemini API.",
+              fixed: "Gave Gemini **18 small, focused tools** that look up real stories, images, dates and places.",
+              learned: "A model is more dependable when it **chooses from clear tools**.",
+            },
+            {
+              struggled: "Managing the **chatbot’s memory** without leaks.",
+              fixed: "Passed it the **conversation context** it needs to answer follow-up questions.",
+              learned: "Memory has to be **designed**, not added at the end.",
+            },
+          ],
+        },
+        {
+          label: "Where it is now",
+          title: "Finished in March 2026",
+          text:
+            "We completed the capstone with a **searchable, map-based site**, semantic search in **under a second** and an AI assistant that answers from the **real story catalog**.",
+        },
+      ],
       architecture: [
         "React and TypeScript power the interactive map, filter panel, semantic search bar, and chat drawer.",
         "FastAPI on Railway serves application endpoints and orchestrates query routing.",
@@ -192,8 +299,60 @@ export const projects: Project[] = [
     dates: "April 2026 – Present",
     status: "In progress",
     details: {
-      problem:
-        "Small local businesses rarely have the budget or time for enterprise marketing suites, yet they still need a reliable, consent-first way to reach repeat customers without risking deliverability or leaking data across accounts.",
+      roadmap: [
+        {
+          label: "Why I started",
+          title: "I saw the problem in my family’s businesses",
+          text:
+            "My family has worked on small businesses, and the hardest part was always **finding new customers** and **reaching many of them at once**. DireConnect grew out of that experience.",
+        },
+        {
+          label: "The problem",
+          title: "Paying for attention without knowing if it works",
+          text:
+            "We had to weigh **what each listing cost**, whether it was **working at all**, and whether the traffic led to **real sales**. Small businesses need a way to turn visitors into **regulars** and see clearly what’s paying off.",
+        },
+        {
+          label: "How it developed",
+          title: "From email campaigns to a loyalty platform",
+          steps: [
+            "Build **email campaigns** for customers who opted in",
+            "Send them through a **background queue**",
+            "Cover the risky parts with **automated tests**",
+            "Move hosting from AWS to **Vercel and Render**",
+            "**Redesign** the business console",
+            "Add a **loyalty program** and customer portal",
+          ],
+        },
+        {
+          label: "Struggles & lessons",
+          title: "What I struggled with, fixed and learned",
+          struggles: [
+            {
+              struggled: "Email security scanners open links before people do, so they **could unsubscribe customers by accident**.",
+              fixed: "The link now opens a **confirmation page**, and inbox one-click unsubscribe still works.",
+              learned: "Real inboxes include **software that clicks links**, so opening one should never change anything.",
+            },
+            {
+              struggled: "Running on **AWS** cost more than an early product could justify.",
+              fixed: "Moved the apps to **Vercel** and the API and worker to **Render**.",
+              learned: "Choose hosting for the **stage you’re at**.",
+            },
+          ],
+        },
+        {
+          label: "Where it is now",
+          title: "Tested with a real business",
+          text:
+            "In a pilot with a business then **part-owned by my family and family friends**, 200 emails went to existing customers and **about 16% came back** to redeem the offer. Campaigns, loyalty rewards and the customer portal are now built.",
+        },
+        {
+          label: "What’s next",
+          title: "More ways to stay in touch",
+          text:
+            "Next on the roadmap are **customer referrals**, **automated messages** and richer email templates, then **SMS** once it’s funded.",
+        },
+      ],
       architecture: [
         "Two Next.js apps on Vercel share one domain: a business console for campaigns and loyalty rewards, and a customer portal with a public business directory.",
         "An Express REST API validates every payload with Zod and enforces business-scoped multi-tenant access.",
@@ -263,8 +422,66 @@ export const projects: Project[] = [
     dates: "October 2026 – Present",
     status: "In progress",
     details: {
-      problem:
-        "Classical texts like the Analects are difficult to study across English and Chinese without jumping between scattered translations, footnotes, and commentary—and most AI study tools blur the line between primary scholarship and generated text.",
+      roadmap: [
+        {
+          label: "Why I started",
+          title: "The Analects helped me find my way",
+          text:
+            "When I felt lost in early adulthood, I found **life-changing messages in the Analects**. They brought me back to **my roots**, and I want to share that wisdom.",
+        },
+        {
+          label: "The problem",
+          title: "People assume it’s too old to matter",
+          text:
+            "These ideas still apply, but **even in their homeland** people rarely talk about them. Many doubt that a text **thousands of years old** can be relevant, and its age makes it hard to read.",
+        },
+        {
+          label: "The name",
+          title: "Why “Mushroom Zi”?",
+          text:
+            "It’s wordplay. The Analects’ “exemplary person” is **君子 (jūnzǐ)**, which sounds like **菌子**, a word for mushrooms.",
+        },
+        {
+          label: "How it developed",
+          title: "From an ancient text to an AI assistant",
+          steps: [
+            "Build a **bilingual reader**",
+            "Add search that runs **on the reader’s device**",
+            "Switch to **James Legge’s** translation",
+            "Compare **search methods** and local AI models",
+            "Prototype an assistant that **cites passages**",
+            "Add checks for **wrong speakers and invented details**",
+          ],
+        },
+        {
+          label: "Struggles & lessons",
+          title: "What I struggled with, fixed and learned",
+          struggles: [
+            {
+              struggled: "In one AI-assisted review of 104 assistant answers, **about one in five** was wrong, misleading or off the point.",
+              fixed: "Added checks that **hold back invented details**. Accuracy is still my main work.",
+              learned: "A right citation is **not the same as a right answer**.",
+            },
+            {
+              struggled: "The model often **gave up even with the right passage**, because it read only classical Chinese.",
+              fixed: "Gave it **Legge’s English** alongside the original, and it refused fewer good questions.",
+              learned: "A model needs the **same help a reader does**.",
+            },
+          ],
+        },
+        {
+          label: "Where it is now",
+          title: "The reader is live",
+          text:
+            "Anyone can read and search **all 20 books** in English and Chinese. The AI assistant is **still private** while I work on its accuracy.",
+        },
+        {
+          label: "What’s next",
+          title: "An assistant people can trust",
+          text:
+            "My focus is making the chatbot **more accurate**, so more people can ask what an ancient passage means **for their own lives**.",
+        },
+      ],
       architecture: [
         "A Python ingestion pipeline validates 502 passages across all 20 books, pairing the Chinese text with James Legge’s English translation.",
         "The pipeline compiles a 1,006-record search index (~100 KB compressed) that ships with the static site.",
@@ -298,9 +515,9 @@ export const projects: Project[] = [
     description:
       "A cross-platform mobile app that analyzes résumés with Gemini to score ATS readability, highlight actionable strengths and gaps, and match candidates to relevant software roles.",
     built:
-      "Contributed across the React Native (Expo) mobile client, Firebase authentication and persistence layer, Flask backend API, and Gemini-powered résumé evaluation pipeline.",
+      "Built the app-wide light and dark theme in the React Native (Expo) client, which follows the phone’s setting, and improved the UI on several screens. Also worked on the Firebase login and the Gemini API connection.",
     ownership:
-      "Team contributor — worked across authenticated mobile flows, Flask API integration, Firebase persistence, and Gemini feedback integration.",
+      "One of seven on the team — light and dark theme, UI improvements, Firebase login, and the Gemini API connection.",
     technologies: ["React Native", "TypeScript", "Expo", "Firebase", "Flask", "Gemini API"],
     highlights: ["Cross-platform mobile", "Gemini ATS feedback", "Role matching workflow"],
     metrics: [
@@ -314,8 +531,37 @@ export const projects: Project[] = [
     dates: "January 2026 – March 2026",
     status: "Completed",
     details: {
-      problem:
-        "Job seekers rarely get fast, structured feedback on how their résumé reads to ATS parsers or which roles match their current skill profile. SkillScan puts résumé scoring, strengths/weaknesses critique, and job matching into a single mobile workflow.",
+      roadmap: [
+        {
+          label: "The problem",
+          title: "Résumé feedback is slow and vague",
+          text:
+            "Job seekers rarely get **fast, structured feedback** on how their résumé reads or which roles fit. SkillScan puts both in **one mobile app**.",
+        },
+        {
+          label: "My part",
+          title: "Theme, login and Gemini",
+          text:
+            "On a **seven-person course team**, I built the app-wide **light and dark theme**, improved the UI, and worked on the **Firebase login** and **Gemini API** connection.",
+        },
+        {
+          label: "Struggles & lessons",
+          title: "What we struggled with, fixed and learned",
+          struggles: [
+            {
+              struggled: "Early on, **nobody knew what everyone else was doing**, and work got duplicated.",
+              fixed: "Agreed to **claim tasks on a shared board** and write clearer pull requests.",
+              learned: "On a team, **saying what you’re working on** saves more time than working faster.",
+            },
+          ],
+        },
+        {
+          label: "Where it is now",
+          title: "Finished in March 2026",
+          text:
+            "The course project is **complete**, and I’m not developing it further.",
+        },
+      ],
       architecture: [
         "React Native, TypeScript, and Expo deliver the cross-platform mobile interface for uploading résumés and browsing matches.",
         "Firebase manages user authentication and persistent résumé/history storage.",
